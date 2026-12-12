@@ -758,7 +758,7 @@
         <div class="crest-badge">Belvedere College SJ • Est. 1832 • Per Vias Rectas</div>
         <h1>Senior Cycle Subject Choice Interactive Guide</h1>
         <p class="subtitle">
-          Explore all 20 Leaving Certificate option subjects, review the <strong>December 2026 New Curriculum Specifications</strong>, calculate CAO points, and submit your final Subject Choice Form with all options for timetable planning.
+          Explore all 20 Leaving Certificate option subjects, review the <strong>December 2026 New Curriculum Specifications</strong>, build and check your option combinations, review TY guidance worksheets, and calculate CAO points.
         </p>
       </div>
     </div>
@@ -766,8 +766,8 @@
     <nav class="tabs" role="tablist">
       <button class="active" data-tab="explorer">1. Subject Explorer (A–Z)</button>
       <button data-tab="updates">2. Dec 2026 New Specs Spotlight</button>
-      <button data-tab="worksheets">3. TY Guidance Worksheets</button>
-      <button data-tab="builder">4. Submit Final Selection</button>
+      <button data-tab="builder">3. Choice Builder &amp; Checklist</button>
+      <button data-tab="worksheets">4. TY Guidance Worksheets</button>
       <button data-tab="cao">5. CAO Points &amp; Entry Guide</button>
     </nav>
   </div>
@@ -1058,136 +1058,7 @@
     </div>
   </section>
 
-    <div class="card" style="margin-top: 1.15rem; border-left: 5px solid var(--belvedere-crimson);">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
-        <div>
-          <span class="badge badge-new">Task 5 • Final Step</span>
-          <h3 style="font-family: Georgia, serif; color: var(--belvedere-slate-dark); margin-top: 0.25rem;">Task 5: Final Subject Choice Submission</h3>
-          <p style="font-size: 0.88rem; color: var(--belvedere-muted); margin-top: 0.15rem;">
-            Once your priority list and exploration worksheets are ready, open the <strong>Submit Final Selection</strong> tab to submit your ranked options and reserves for the timetable scheduler.
-          </p>
-        </div>
-        <button type="button" class="btn btn-crimson no-print" id="jumpToFinalSubmitBtn">Go to Task 5: Final Submit</button>
-      </div>
-    </div>
-
-  <!-- TAB 4: SUBMIT FINAL SELECTION -->
-  <section id="builder" class="tab-panel">
-    <div class="builder-layout">
-      <div class="card">
-        <span class="badge badge-new">Task 5 • Official Option Selection</span>
-        <h2 style="font-family: Georgia, serif; color: var(--belvedere-slate-dark); margin: 0.35rem 0;">Task 5: Final Subject Choice Form</h2>
-        <p style="font-size: 0.9rem; color: var(--belvedere-muted); margin-bottom: 1rem;">
-          Complete your student details and select your ranked preferences from <strong>1st Preference</strong> to <strong>Reserve Choice</strong> so the Subject Choice Coordinator can see all student options when planning next year's classes and timetable.
-        </p>
-
-        <form id="finalSubmissionForm">
-          <div class="form-two-col">
-            <div class="form-row">
-              <label for="studentName">Student Full Name *</label>
-              <input type="text" id="studentName" required placeholder="e.g. Conor Murphy" />
-            </div>
-            <div class="form-row">
-              <label for="tutorGroup">Current Class / Tutor Group *</label>
-              <input type="text" id="tutorGroup" required placeholder="e.g. TY Loyola / 3rd Year" />
-            </div>
-          </div>
-
-          <div class="form-two-col">
-            <div class="form-row">
-              <label for="studentEmail">Student / Parent Email *</label>
-              <input type="email" id="studentEmail" required placeholder="name@belvederecollege.ie" />
-            </div>
-            <div class="form-row">
-              <label for="coreMfl">Core Modern Foreign Language *</label>
-              <select id="coreMfl">
-                <option value="French">French (Core MFL)</option>
-                <option value="German">German (Core MFL)</option>
-                <option value="Spanish">Spanish (Core MFL)</option>
-                <option value="Exempt from 3rd Language">Exempt from 3rd Language</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="form-row" style="background: #eef3f6; padding: 0.75rem; border-radius: 6px;">
-            <label style="display: flex; align-items: center; gap: 0.5rem; margin: 0; cursor: pointer;">
-              <input type="checkbox" id="irishExempt" />
-              I hold an official DES Exemption from Irish (submits 4 option preferences + 2 reserves)
-            </label>
-          </div>
-
-          <div id="preferenceSelectors"></div>
-
-          <div class="form-row">
-            <label for="careerIdeas">Career / Third-Level Areas of Interest (Optional)</label>
-            <input type="text" id="careerIdeas" placeholder="e.g. Engineering, Commerce, Medicine, Undecided..." />
-          </div>
-
-          <div class="form-row">
-            <label for="parentConfirm" style="display: flex; align-items: flex-start; gap: 0.5rem; font-weight: 600; cursor: pointer;">
-              <input type="checkbox" id="parentConfirm" required style="margin-top: 0.25rem;" />
-              I confirm that I have discussed these subject preferences with my Parents/Guardians and understand that reserve choices may be allocated depending on timetable blocking. *
-            </label>
-          </div>
-
-          <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.75rem;" class="no-print">
-            <button type="submit" class="btn btn-crimson" style="font-size: 0.95rem; padding: 0.7rem 1.25rem;">
-              Validate &amp; Submit Final Selection
-            </button>
-            <button type="button" class="btn btn-outline" style="color: var(--belvedere-ink);" id="clearFormBtn">Clear Form</button>
-          </div>
-        </form>
-
-        <div id="submissionReceipt" class="receipt-card">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-            <strong style="color: var(--belvedere-emerald); font-size: 1.05rem;">&#10003; Subject Choice Submission Ready</strong>
-            <span id="receiptTimestamp" style="font-size: 0.8rem; color: var(--belvedere-muted);"></span>
-          </div>
-          <div id="receiptBody" style="margin-top: 0.75rem; font-size: 0.9rem; color: var(--belvedere-ink);"></div>
-
-          <div class="receipt-actions no-print">
-            <button type="button" class="btn btn-emerald" id="sendEmailBtn">Send via Email to Coordinator</button>
-            <button type="button" class="btn btn-navy" id="copySummaryBtn">Copy Summary for Teams</button>
-            <button type="button" class="btn btn-gold" id="downloadCsvBtn">Download CSV for Scheduler</button>
-            <button type="button" class="btn btn-outline" style="color: var(--belvedere-ink);" id="printReceiptBtn">Print / Save PDF</button>
-          </div>
-        </div>
-
-        <details class="teacher-panel no-print">
-          <summary style="cursor: pointer; font-weight: 700; color: var(--belvedere-slate-dark);">
-            Coordinator Delivery Settings (Optional Email &amp; Webhook)
-          </summary>
-          <p style="margin: 0.45rem 0; color: var(--belvedere-muted);">
-            Configure the recipient email address for the Subject Choice Coordinator or an optional webhook URL to forward each submitted form automatically.
-          </p>
-          <div class="form-two-col" style="margin-top: 0.5rem;">
-            <div class="form-row" style="margin-bottom: 0;">
-              <label for="guidanceEmailInput">Subject Choice Coordinator Email</label>
-              <input type="email" id="guidanceEmailInput" value="subjectchoice@belvederecollege.ie" />
-            </div>
-            <div class="form-row" style="margin-bottom: 0;">
-              <label for="webhookUrlInput">Optional Webhook / Power Automate URL</label>
-              <input type="text" id="webhookUrlInput" placeholder="https://prod-..." />
-            </div>
-          </div>
-        </details>
-      </div>
-
-      <div>
-        <div class="card" style="margin-bottom: 1.25rem;">
-          <h3 style="font-family: Georgia, serif; color: var(--belvedere-slate-dark); margin-bottom: 0.65rem;">Live Pathway &amp; Workload Analysis</h3>
-          <div id="builderFeedback"></div>
-        </div>
-
-        <div class="card">
-          <h3 style="font-family: Georgia, serif; color: var(--belvedere-slate-dark); margin-bottom: 0.5rem;">9-Point Subject Choice Checklist</h3>
-          <div id="checklistContainer"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TAB 5: CAO POINTS & ENTRY GUIDE -->
+  <!-- TAB 4: CAO POINTS & ENTRY GUIDE -->
   <section id="cao" class="tab-panel">
     <div class="cao-grid">
       <div class="card">
@@ -1240,6 +1111,57 @@
       </div>
     </div>
   </section>
+  <!-- TAB 3: CHOICE BUILDER & CHECKLIST -->
+  <section id="builder" class="tab-panel">
+    <div class="builder-layout">
+      <div class="card">
+        <span class="badge badge-cat">Interactive Option Planner</span>
+        <h2 style="font-family: Georgia, serif; color: var(--belvedere-slate-dark); margin: 0.35rem 0;">Choice Builder &amp; Pathway Checker</h2>
+        <p style="font-size: 0.9rem; color: var(--belvedere-muted); margin-bottom: 1rem;">
+          Test your Senior Cycle option combinations and reserve choices to check laboratory science coverage, third-language requirements, and continuous assessment balance.
+        </p>
+
+        <div id="choiceBuilderControls">
+          <div class="form-row">
+            <label for="coreMfl">Core Modern Foreign Language</label>
+            <select id="coreMfl">
+              <option value="French">French (Core MFL)</option>
+              <option value="German">German (Core MFL)</option>
+              <option value="Spanish">Spanish (Core MFL)</option>
+              <option value="Exempt from 3rd Language">Exempt from 3rd Language</option>
+            </select>
+          </div>
+
+          <div class="form-row" style="background: #eef3f6; padding: 0.75rem; border-radius: 6px;">
+            <label style="display: flex; align-items: center; gap: 0.5rem; margin: 0; cursor: pointer;">
+              <input type="checkbox" id="irishExempt" />
+              I hold an official DES Exemption from Irish (4 option preferences + 2 reserves)
+            </label>
+          </div>
+
+          <div id="preferenceSelectors"></div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.75rem;" class="no-print">
+            <button type="button" class="btn btn-navy" id="printBuilderBtn">Print / Save Option Plan</button>
+            <button type="button" class="btn btn-outline" style="color: var(--belvedere-ink);" id="clearFormBtn">Reset Selections</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom: 1.25rem;">
+          <h3 style="font-family: Georgia, serif; color: var(--belvedere-slate-dark); margin-bottom: 0.65rem;">Live Pathway &amp; Workload Analysis</h3>
+          <div id="builderFeedback"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-family: Georgia, serif; color: var(--belvedere-slate-dark); margin-bottom: 0.5rem;">9-Point Subject Choice Checklist</h3>
+          <div id="checklistContainer"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -2044,18 +1966,18 @@ function getPreferenceLabels() {
   const exempt = document.getElementById("irishExempt").checked;
   return exempt
     ? [
-        "1st Preference (Option 1) *",
-        "2nd Preference (Option 2) *",
-        "3rd Preference (Option 3) *",
-        "4th Preference (Option 4 — Irish Replacement) *",
-        "5th Preference (Reserve 1) *",
-        "6th Preference (Reserve 2) *"
+        "1st Preference (Option 1)",
+        "2nd Preference (Option 2)",
+        "3rd Preference (Option 3)",
+        "4th Preference (Option 4 — Irish Replacement)",
+        "5th Preference (Reserve 1)",
+        "6th Preference (Reserve 2)"
       ]
     : [
-        "1st Preference (Option 1) *",
-        "2nd Preference (Option 2) *",
-        "3rd Preference (Option 3) *",
-        "4th Preference (Reserve Choice) *"
+        "1st Preference (Option 1)",
+        "2nd Preference (Option 2)",
+        "3rd Preference (Option 3)",
+        "4th Preference (Reserve Choice)"
       ];
 }
 
@@ -2185,151 +2107,7 @@ function analyzeChoices() {
 document.getElementById("irishExempt").addEventListener("change", renderPreferenceSelectors);
 document.getElementById("coreMfl").addEventListener("change", analyzeChoices);
 
-/* --- FINAL FORM SUBMISSION & EXPORT HANDLERS --- */
-document.getElementById("finalSubmissionForm").addEventListener("submit", async function(e) {
-  e.preventDefault();
-
-  const labels = getPreferenceLabels();
-  const totalSlots = labels.length;
-  const selectedIds = [];
-  const preferences = [];
-
-  for (let i = 0; i < totalSlots; i++) {
-    const val = document.getElementById(`pref_${i}`).value;
-    if (!val) {
-      alert(`Please select a subject for ${labels[i].replace(" *", "")}.`);
-      return;
-    }
-    selectedIds.push(val);
-    const subjObj = SUBJECTS.find(s => s.id === val);
-    preferences.push({
-      rank: labels[i].replace(" *", ""),
-      subject: subjObj.name,
-      split: `${subjObj.writtenPct}% Written / ${subjObj.aacPct}% AAC`
-    });
-  }
-
-  if (new Set(selectedIds).size !== selectedIds.length) {
-    alert("Duplicate subjects detected! Please make sure every preference and reserve choice is a different subject before submitting.");
-    return;
-  }
-
-  const now = new Date();
-  const timestamp = now.toLocaleString("en-IE", { dateStyle: "medium", timeStyle: "short" });
-
-  latestSubmissionRecord = {
-    id: `sub-${Date.now()}`,
-    studentName: document.getElementById("studentName").value.trim(),
-    tutorGroup: document.getElementById("tutorGroup").value.trim(),
-    studentEmail: document.getElementById("studentEmail").value.trim(),
-    irishExemption: document.getElementById("irishExempt").checked ? "Yes (DES Exemption)" : "No",
-    coreMfl: document.getElementById("coreMfl").value,
-    careerIdeas: document.getElementById("careerIdeas").value.trim() || "Not specified",
-    preferences,
-    timestamp
-  };
-
-  const webhookUrl = document.getElementById("webhookUrlInput").value.trim();
-  if (webhookUrl && webhookUrl.startsWith("http")) {
-    try {
-      await fetch(webhookUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(latestSubmissionRecord)
-      });
-    } catch (err) {
-      console.warn("Webhook post skipped or blocked by CORS:", err);
-    }
-  }
-
-  document.getElementById("receiptTimestamp").textContent = `Saved: ${timestamp}`;
-  const receiptBody = document.getElementById("receiptBody");
-  clearNode(receiptBody);
-
-  receiptBody.appendChild(
-    createEl("p", {}, [
-      createEl("strong", { textContent: "Student: " }),
-      `${latestSubmissionRecord.studentName} (${latestSubmissionRecord.tutorGroup})`
-    ])
-  );
-  receiptBody.appendChild(
-    createEl("p", {}, [
-      createEl("strong", { textContent: "Email: " }),
-      `${latestSubmissionRecord.studentEmail} | `,
-      createEl("strong", { textContent: "Core MFL: " }),
-      `${latestSubmissionRecord.coreMfl} | `,
-      createEl("strong", { textContent: "Irish Exemption: " }),
-      latestSubmissionRecord.irishExemption
-    ])
-  );
-  receiptBody.appendChild(
-    createEl("p", {}, [
-      createEl("strong", { textContent: "Career / Course Interests: " }),
-      latestSubmissionRecord.careerIdeas
-    ])
-  );
-
-  receiptBody.appendChild(
-    createEl("table", { style: "margin-top:0.65rem; background:#fff;" }, [
-      createEl("thead", {}, [
-        createEl("tr", {}, [
-          createEl("th", { textContent: "Preference Order" }),
-          createEl("th", { textContent: "Selected Subject" }),
-          createEl("th", { textContent: "Assessment Split" })
-        ])
-      ]),
-      createEl("tbody", {}, preferences.map(p =>
-        createEl("tr", {}, [
-          createEl("td", {}, [createEl("strong", { textContent: p.rank })]),
-          createEl("td", { textContent: p.subject }),
-          createEl("td", { textContent: p.split })
-        ])
-      ))
-    ])
-  );
-
-  const receiptEl = document.getElementById("submissionReceipt");
-  receiptEl.classList.add("visible");
-  receiptEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
-});
-
-function formatPlainSummary(rec) {
-  const lines = [
-    "BELVEDERE COLLEGE SJ — SENIOR CYCLE SUBJECT CHOICE SUBMISSION",
-    `Date: ${rec.timestamp}`,
-    `Student Name: ${rec.studentName}`,
-    `Class / Tutor Group: ${rec.tutorGroup}`,
-    `Student / Parent Email: ${rec.studentEmail}`,
-    `DES Irish Exemption: ${rec.irishExemption}`,
-    `Core Modern Foreign Language: ${rec.coreMfl}`,
-    `Career / Course Interests: ${rec.careerIdeas}`,
-    "",
-    "RANKED SUBJECT PREFERENCES:",
-    ...rec.preferences.map(p => `- ${p.rank}: ${p.subject} (${p.split})`),
-    "",
-    "Confirmed with Parents/Guardians: Yes"
-  ];
-  return lines.join("\n");
-}
-
-document.getElementById("sendEmailBtn").addEventListener("click", () => {
-  if (!latestSubmissionRecord) return;
-  const recipient = document.getElementById("guidanceEmailInput").value.trim() || "subjectchoice@belvederecollege.ie";
-  const subject = encodeURIComponent(`Senior Cycle Subject Choices - ${latestSubmissionRecord.studentName} (${latestSubmissionRecord.tutorGroup})`);
-  const body = encodeURIComponent(formatPlainSummary(latestSubmissionRecord));
-  window.location.href = `mailto:${recipient}?cc=${encodeURIComponent(latestSubmissionRecord.studentEmail)}&subject=${subject}&body=${body}`;
-});
-
-document.getElementById("copySummaryBtn").addEventListener("click", async () => {
-  if (!latestSubmissionRecord) return;
-  try {
-    await navigator.clipboard.writeText(formatPlainSummary(latestSubmissionRecord));
-    alert("Summary copied to clipboard! You can now paste it directly into a Teams message or assignment.");
-  } catch (err) {
-    alert("Could not access clipboard automatically. Please select and copy the summary box text.");
-  }
-});
-
+/* --- CHOICE BUILDER RESET & PRINT HANDLERS --- */
 function triggerCsvDownload(filename, headers, rows) {
   const escapeCsv = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
   const lines = [headers.map(escapeCsv).join(","), ...rows.map(r => r.map(escapeCsv).join(","))];
@@ -2342,21 +2120,12 @@ function triggerCsvDownload(filename, headers, rows) {
   URL.revokeObjectURL(url);
 }
 
-document.getElementById("downloadCsvBtn").addEventListener("click", () => {
-  if (!latestSubmissionRecord) return;
-  const r = latestSubmissionRecord;
-  const headers = ["Timestamp", "Student Name", "Tutor Group", "Email", "Irish Exemption", "Core MFL", "Career Interests", ...r.preferences.map(p => p.rank)];
-  const values = [r.timestamp, r.studentName, r.tutorGroup, r.studentEmail, r.irishExemption, r.coreMfl, r.careerIdeas, ...r.preferences.map(p => p.subject)];
-  triggerCsvDownload(`Subject_Choice_${r.studentName.replace(/\s+/g, "_")}.csv`, headers, [values]);
-});
-
-document.getElementById("printReceiptBtn").addEventListener("click", () => window.print());
+document.getElementById("printBuilderBtn").addEventListener("click", () => window.print());
 document.getElementById("clearFormBtn").addEventListener("click", resetForm);
 
 function resetForm() {
-  document.getElementById("finalSubmissionForm").reset();
-  document.getElementById("submissionReceipt").classList.remove("visible");
-  latestSubmissionRecord = null;
+  document.getElementById("coreMfl").value = "French";
+  document.getElementById("irishExempt").checked = false;
   renderPreferenceSelectors();
 }
 
@@ -3109,14 +2878,6 @@ function calculateCao() {
       : "Best 6 subjects counted (H6+ in HL Maths adds +25 bonus points).";
 }
 
-
-const jumpFinalBtn = document.getElementById("jumpToFinalSubmitBtn");
-if (jumpFinalBtn) {
-  jumpFinalBtn.addEventListener("click", () => {
-    const targetBtn = document.querySelector('nav.tabs button[data-tab="builder"]');
-    if (targetBtn) targetBtn.click();
-  });
-}
 
 /* --- INIT --- */
 renderSubjects();
