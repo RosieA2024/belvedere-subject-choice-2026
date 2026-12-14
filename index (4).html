@@ -1,0 +1,2890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belvedere College SJ | Senior Cycle Subject Choice Guide (2026–2029)</title>
+  <style>
+    :root {
+      --belvedere-slate: #354f5b;
+      --belvedere-slate-dark: #253841;
+      --belvedere-slate-deep: #1a272e;
+      --belvedere-crimson: #c82333;
+      --belvedere-crimson-dark: #9e1926;
+      --belvedere-gold: #9e824c;
+      --belvedere-gold-light: #f3ece0;
+      --belvedere-ink: #1e2b32;
+      --belvedere-muted: #526570;
+      --belvedere-bg: #f4f6f7;
+      --belvedere-card: #ffffff;
+      --belvedere-border: #d7dfe3;
+      --belvedere-emerald: #1c6b5a;
+      --belvedere-emerald-bg: #dff2ed;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--belvedere-bg);
+      color: var(--belvedere-ink);
+      line-height: 1.55;
+    }
+
+    /* Belvedere College SJ Header with Crest */
+    header {
+      background: linear-gradient(135deg, var(--belvedere-slate-deep) 0%, var(--belvedere-slate) 65%, #436372 100%);
+      color: #fff;
+      padding: 1.85rem 1.5rem 1.25rem;
+      border-bottom: 4px solid var(--belvedere-gold);
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      gap: 1.15rem;
+      flex-wrap: wrap;
+    }
+    .crest-frame {
+      width: 68px;
+      height: 80px;
+      background: #ffffff;
+      border: 2.5px solid var(--belvedere-gold);
+      border-radius: 6px 6px 34px 34px;
+      padding: 4px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .crest-frame svg {
+      width: 100%;
+      height: 100%;
+    }
+    .crest-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(158, 130, 76, 0.65);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #efe4ce;
+      margin-bottom: 0.45rem;
+      font-weight: 700;
+    }
+    header h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.25rem;
+    }
+    header p.subtitle {
+      color: #dce4e8;
+      max-width: 780px;
+      font-size: 0.96rem;
+    }
+
+    /* Navigation Tabs */
+    nav.tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.4rem;
+    }
+    nav.tabs button {
+      background: rgba(255, 255, 255, 0.09);
+      color: #e8eef1;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 0.58rem 1.05rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    nav.tabs button:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+    nav.tabs button.active {
+      background: var(--belvedere-gold);
+      color: #ffffff;
+      border-color: var(--belvedere-gold);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1200px;
+      margin: 1.75rem auto 3rem;
+      padding: 0 1.25rem;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Utilities */
+    .card {
+      background: var(--belvedere-card);
+      border: 1px solid var(--belvedere-border);
+      border-radius: 10px;
+      padding: 1.35rem;
+      box-shadow: 0 1px 3px rgba(26, 39, 46, 0.06);
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-right: 0.25rem;
+    }
+    .badge-new { background: #fdf2f3; color: var(--belvedere-crimson); border: 1px solid #f3c2c7; }
+    .badge-cat { background: #ebf0f3; color: var(--belvedere-slate); border: 1px solid #c6d3da; }
+    .badge-sci { background: var(--belvedere-emerald-bg); color: var(--belvedere-emerald); }
+
+    /* Filter Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      background: #fff;
+      padding: 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--belvedere-border);
+    }
+    .controls input[type="search"], .controls select {
+      padding: 0.6rem 0.85rem;
+      border: 1px solid #bdcad1;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      min-width: 210px;
+      flex: 1;
+      color: var(--belvedere-ink);
+    }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid #f3c2c7;
+      background: #fdf5f6;
+      color: var(--belvedere-crimson-dark);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-pill input { accent-color: var(--belvedere-crimson); width: 16px; height: 16px; }
+
+    /* Compare Tray */
+    .compare-bar {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--belvedere-slate);
+      color: #fff;
+      padding: 0.85rem 1.25rem;
+      border-radius: 8px;
+      border-left: 4px solid var(--belvedere-gold);
+      margin-bottom: 1.25rem;
+    }
+    .compare-bar.visible { display: flex; }
+    .btn {
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .btn-gold { background: var(--belvedere-gold); color: #ffffff; }
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-outline { background: transparent; border: 1px solid #cbd5e1; color: inherit; }
+    .btn-navy { background: var(--belvedere-slate); color: #fff; }
+    .btn-navy:hover { background: var(--belvedere-slate-dark); }
+    .btn-crimson { background: var(--belvedere-crimson); color: #fff; }
+    .btn-crimson:hover { background: var(--belvedere-crimson-dark); }
+    .btn-emerald { background: var(--belvedere-emerald); color: #fff; }
+    .btn-emerald:hover { filter: brightness(1.08); }
+
+    /* Subject Grid */
+    .subject-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 1.15rem;
+    }
+    .subj-card {
+      background: #fff;
+      border: 1px solid var(--belvedere-border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .subj-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(26, 39, 46, 0.08);
+    }
+    .subj-card.is-updated { border-top: 4px solid var(--belvedere-crimson); }
+    .subj-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .subj-card h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.14rem;
+      color: var(--belvedere-slate-dark);
+    }
+    .subj-desc { font-size: 0.9rem; color: var(--belvedere-muted); margin: 0.5rem 0 0.85rem; }
+
+    /* Assessment Split Bar */
+    .split-wrap { margin: 0.65rem 0 1rem; }
+    .split-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .split-bar {
+      height: 9px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-written { background: var(--belvedere-slate); }
+    .bar-aac { background: var(--belvedere-gold); }
+
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #eef2f4;
+    }
+    .compare-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      color: var(--belvedere-muted);
+      cursor: pointer;
+    }
+
+    /* Dec 2026 Spotlight */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+    .diff-box {
+      background: #f8fafb;
+      border-left: 3px solid var(--belvedere-crimson);
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 6px 6px 0;
+      margin: 0.75rem 0;
+      font-size: 0.88rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 0.75rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--belvedere-border);
+    }
+    th {
+      background: var(--belvedere-slate);
+      color: #fff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #f8fafb; }
+
+    /* Choice Builder & Submission Form */
+    .builder-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 860px) { .builder-layout { grid-template-columns: 1fr; } }
+    .form-row { margin-bottom: 0.9rem; }
+    .form-row label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 0.3rem; color: var(--belvedere-slate-dark); }
+    .form-row select, .form-row input[type="text"], .form-row input[type="email"] {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #bdcad1;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--belvedere-ink);
+    }
+    .form-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    @media (max-width: 560px) { .form-two-col { grid-template-columns: 1fr; } }
+
+    .alert-item {
+      padding: 0.7rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      margin-bottom: 0.6rem;
+      border: 1px solid transparent;
+    }
+    .alert-ok { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .alert-warn { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .alert-info { background: #eef3f6; border-color: #c5d3db; color: var(--belvedere-slate-dark); }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #eef2f4;
+      font-size: 0.9rem;
+    }
+
+    /* Official Submission Receipt Card */
+    .receipt-card {
+      display: none;
+      margin-top: 1.25rem;
+      border: 2px solid var(--belvedere-emerald);
+      background: #f0fdf9;
+      border-radius: 10px;
+      padding: 1.25rem;
+    }
+    .receipt-card.visible { display: block; }
+    .receipt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1rem;
+    }
+    .teacher-panel {
+      margin-top: 1.25rem;
+      background: #f8fafb;
+      border: 1px dashed #9fb1ba;
+      border-radius: 8px;
+      padding: 0.95rem;
+      font-size: 0.86rem;
+    }
+
+    /* Coordinator Timetable & Class Planning Desk */
+    .coord-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 0.9rem;
+      margin-bottom: 1.25rem;
+    }
+    .kpi-box {
+      background: #f8fafb;
+      border: 1px solid var(--belvedere-border);
+      border-left: 4px solid var(--belvedere-slate);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+    }
+    .kpi-box.gold { border-left-color: var(--belvedere-gold); }
+    .kpi-box.crimson { border-left-color: var(--belvedere-crimson); }
+    .kpi-box.emerald { border-left-color: var(--belvedere-emerald); }
+    .kpi-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--belvedere-muted); font-weight: 700; }
+    .kpi-val { font-size: 1.55rem; font-weight: 800; color: var(--belvedere-slate-dark); margin-top: 0.15rem; }
+    .kpi-sub { font-size: 0.78rem; color: var(--belvedere-muted); }
+
+    .coord-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .demand-bar-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.25rem;
+    }
+    .demand-bar-fill {
+      height: 100%;
+      background: var(--belvedere-slate);
+      border-radius: 999px;
+    }
+    .demand-bar-fill.top { background: var(--belvedere-crimson); }
+    .demand-bar-fill.mid { background: var(--belvedere-gold); }
+    .pill-status {
+      display: inline-block;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .pill-viable { background: var(--belvedere-emerald-bg); color: var(--belvedere-emerald); }
+    .pill-borderline { background: #fef3c7; color: #92400e; }
+    .pill-low { background: #fee2e2; color: #991b1b; }
+
+
+    /* TY Guidance Worksheets Styles */
+    .ws-subnav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .ws-subnav button {
+      background: #fff;
+      color: var(--belvedere-slate-dark);
+      border: 1px solid var(--belvedere-border);
+      padding: 0.55rem 1rem;
+      border-radius: 7px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .ws-subnav button.active {
+      background: var(--belvedere-slate);
+      color: #fff;
+      border-color: var(--belvedere-slate);
+    }
+    .ws-panel { display: none; }
+    .ws-panel.active { display: block; }
+    .ws-sheet {
+      background: #fff;
+      border: 1px solid var(--belvedere-border);
+      border-top: 4px solid var(--belvedere-gold);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 6px rgba(26, 39, 46, 0.06);
+      margin-bottom: 1.25rem;
+    }
+    .ws-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 2px solid var(--belvedere-slate);
+      margin-bottom: 1.15rem;
+    }
+    .ws-kicker {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: var(--belvedere-gold);
+    }
+    .ws-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.45rem;
+      color: var(--belvedere-slate-dark);
+      margin-top: 0.15rem;
+    }
+    .ws-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--belvedere-border);
+      margin-bottom: 1.15rem;
+    }
+    .ws-field label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--belvedere-muted);
+      margin-bottom: 0.25rem;
+    }
+    .ws-field input[type="text"],
+    .ws-field select,
+    .ws-field textarea {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid #bdcad1;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--belvedere-ink);
+      background: #fcfdfd;
+    }
+    .ws-field textarea { min-height: 68px; resize: vertical; }
+    .ws-sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin: 1.15rem 0 0.5rem;
+      padding-bottom: 0.3rem;
+      border-bottom: 1px solid #e2e8ec;
+    }
+    .ws-sec-num {
+      font-family: Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--belvedere-gold);
+    }
+    .ws-sec-title {
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--belvedere-slate-dark);
+    }
+    .ws-check-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-right: 0.8rem;
+    }
+    .ws-sig-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.15rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--belvedere-border);
+    }
+    .ws-counsellor-box {
+      background: var(--belvedere-gold-light);
+      border: 1px solid #dccaa6;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-top: 1rem;
+    }
+    .ws-counsellor-box .ws-counsellor-lbl {
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--belvedere-slate-dark);
+      margin-bottom: 0.35rem;
+    }
+    .ws-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 1rem;
+    }
+    .ws-pill-btn {
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--belvedere-border);
+      background: #f8fafb;
+      color: var(--belvedere-slate-dark);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ws-pill-btn.active {
+      background: var(--belvedere-crimson);
+      color: #fff;
+      border-color: var(--belvedere-crimson);
+    }
+
+    /* CAO Calculator */
+    .cao-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 860px) { .cao-grid { grid-template-columns: 1fr; } }
+    .cao-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 0.6fr;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+    .cao-row select {
+      padding: 0.45rem;
+      border-radius: 6px;
+      border: 1px solid #bdcad1;
+      color: var(--belvedere-ink);
+    }
+    .points-banner {
+      background: linear-gradient(135deg, var(--belvedere-slate-dark), var(--belvedere-slate));
+      color: #fff;
+      padding: 1.25rem;
+      border-radius: 10px;
+      border-bottom: 3px solid var(--belvedere-gold);
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    .points-banner .big-num { font-size: 2.6rem; font-weight: 800; color: #f2dfc0; line-height: 1.1; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 39, 46, 0.65);
+      z-index: 1000;
+      padding: 1.25rem;
+      overflow-y: auto;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff;
+      max-width: 820px;
+      width: 100%;
+      border-radius: 12px;
+      border-top: 4px solid var(--belvedere-gold);
+      padding: 1.65rem;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: #eef2f4;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 1.15rem;
+      cursor: pointer;
+    }
+    .modal-section { margin-top: 1rem; }
+    .modal-section h4 { color: var(--belvedere-slate-dark); margin-bottom: 0.35rem; font-size: 0.96rem; }
+    .modal-section ul { padding-left: 1.2rem; font-size: 0.9rem; color: #334155; }
+    .modal-section li { margin-bottom: 0.25rem; }
+
+    /* Belvedere College SJ Footer */
+    footer {
+      background: var(--belvedere-slate-deep);
+      color: #cbd5dc;
+      border-top: 3px solid var(--belvedere-gold);
+      padding: 1.35rem 1.25rem;
+      font-size: 0.85rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+    .footer-motto {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      color: #e6d5b5;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    @media print {
+      header nav, .controls, .compare-bar, .no-print, .teacher-panel { display: none !important; }
+      .tab-panel { display: none !important; }
+      #builder { display: block !important; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-top">
+      <div class="crest-frame" aria-hidden="true">
+        <svg viewBox="0 0 120 142" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="topLeftClip">
+              <rect x="6" y="6" width="54" height="44" />
+            </clipPath>
+          </defs>
+          <g clip-path="url(#topLeftClip)">
+            <rect x="6" y="6" width="54" height="44" fill="#ffffff" />
+            <line x1="-10" y1="52" x2="35" y2="4" stroke="#1a272e" stroke-width="6" />
+            <line x1="2" y1="52" x2="47" y2="4" stroke="#1a272e" stroke-width="6" />
+            <line x1="14" y1="52" x2="59" y2="4" stroke="#1a272e" stroke-width="6" />
+            <line x1="26" y1="52" x2="71" y2="4" stroke="#1a272e" stroke-width="6" />
+            <line x1="38" y1="52" x2="83" y2="4" stroke="#1a272e" stroke-width="6" />
+          </g>
+          <rect x="60" y="6" width="54" height="44" fill="#c82333" />
+          <path d="M87 12 L87 22 M82 17 L92 17" stroke="#ffffff" stroke-width="2.2" />
+          <text x="67" y="34" fill="#ffffff" font-family="Georgia, serif" font-size="13" font-weight="bold">I</text>
+          <text x="81" y="35" fill="#ffffff" font-family="Georgia, serif" font-size="15" font-weight="bold">H</text>
+          <text x="98" y="34" fill="#ffffff" font-family="Georgia, serif" font-size="13" font-weight="bold">S</text>
+          <circle cx="87" cy="41" r="2.5" fill="#ffffff" />
+          <path d="M6 50 L114 50 L114 78 C114 110 86 130 60 137 C34 130 6 110 6 78 Z" fill="#ffffff" stroke="#9e824c" stroke-width="4" />
+          <path d="M60 58 C55 58 54 65 60 67 C65 69 65 75 60 77 L60 88" fill="none" stroke="#1a272e" stroke-width="2.5" />
+          <path d="M47 90 L73 90 L70 105 C69 109 51 109 50 105 Z" fill="#1a272e" />
+          <path d="M44 104 L30 98 L24 82 L31 79 L36 91 L45 94 L46 76 L41 68 L47 64 L52 74 L51 96 Z" fill="#1a272e" />
+          <path d="M76 104 L90 98 L96 82 L89 79 L84 91 L75 94 L74 76 L79 68 L73 64 L68 74 L69 96 Z" fill="#1a272e" />
+          <text x="60" y="123" text-anchor="middle" fill="#9e824c" font-family="Georgia, serif" font-size="13" font-weight="bold">1832</text>
+        </svg>
+      </div>
+      <div>
+        <div class="crest-badge">Belvedere College SJ • Est. 1832 • Per Vias Rectas</div>
+        <h1>Senior Cycle Subject Choice Interactive Guide</h1>
+        <p class="subtitle">
+          Explore all 20 Leaving Certificate option subjects, review the <strong>December 2026 New Curriculum Specifications</strong>, build and check your option combinations, review TY guidance worksheets, and calculate CAO points.
+        </p>
+      </div>
+    </div>
+
+    <nav class="tabs" role="tablist">
+      <button class="active" data-tab="explorer">1. Subject Explorer (A–Z)</button>
+      <button data-tab="updates">2. Dec 2026 New Specs Spotlight</button>
+      <button data-tab="builder">3. Choice Builder &amp; Checklist</button>
+      <button data-tab="worksheets">4. TY Guidance Worksheets</button>
+      <button data-tab="cao">5. CAO Points &amp; Entry Guide</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- TAB 1: SUBJECT EXPLORER -->
+  <section id="explorer" class="tab-panel active">
+    <div class="controls">
+      <input type="search" id="searchInput" placeholder="Search subjects, topics, or careers (e.g. Medicine, coding, spreadsheets)..." />
+      <select id="categoryFilter">
+        <option value="all">All Categories (20 Subjects)</option>
+        <option value="STEM & Sciences">STEM &amp; Laboratory Sciences</option>
+        <option value="Business & Enterprise">Business &amp; Enterprise</option>
+        <option value="Humanities & Social">Humanities &amp; Social Studies</option>
+        <option value="Languages & Classics">Languages &amp; Classics</option>
+        <option value="Creative & Practical">Creative &amp; Practical</option>
+      </select>
+      <label class="toggle-pill">
+        <input type="checkbox" id="newSpecOnly" />
+        Dec 2026 New Specs Only (4)
+      </label>
+    </div>
+
+    <div id="compareBar" class="compare-bar">
+      <span id="compareText">0 subjects selected for comparison (max 3)</span>
+      <div>
+        <button class="btn btn-gold" id="openCompareBtn">Compare Side-by-Side</button>
+        <button class="btn btn-outline" id="clearCompareBtn">Clear</button>
+      </div>
+    </div>
+
+    <div id="subjectGrid" class="subject-grid"></div>
+  </section>
+
+  <!-- TAB 2: DEC 2026 UPDATES SPOTLIGHT -->
+  <section id="updates" class="tab-panel">
+    <div class="card" style="margin-bottom: 1.5rem; border-left: 5px solid var(--belvedere-crimson);">
+      <span class="badge badge-new">December 2026 Handbook Update</span>
+      <h2 style="font-family: Georgia, serif; color: var(--belvedere-slate-dark); margin: 0.4rem 0;">New Senior Cycle Subject Specifications (2027–2029)</h2>
+      <p style="color: var(--belvedere-muted); font-size: 0.94rem;">
+        Four subjects have updated specifications incorporating substantial Additional Assessment Components (AACs) worth 40% to 50% of the final Leaving Certificate grade. Review how each subject has evolved below.
+      </p>
+    </div>
+
+    <div class="spec-grid">
+      <div class="card" style="border-top: 4px solid var(--belvedere-crimson);">
+        <span class="badge badge-new">60% Exam • 40% Digital AAC</span>
+        <h3 style="font-family: Georgia, serif; margin-top: 0.45rem; color: var(--belvedere-slate-dark);">Accounting (LC)</h3>
+        <div class="diff-box">
+          <strong>Key Shift:</strong> Moves beyond manual layouts to financial interpretation, ethics, sustainability, and embedded digital spreadsheets. Planned introduction no earlier than Sept 2027.
+        </div>
+        <ul style="padding-left: 1.15rem; font-size: 0.89rem; color: #334155;">
+          <li><strong>4 Strands:</strong> Fundamentals; Sole Trader Statements; Limited Company Statements; Informed Decision-Making.</li>
+          <li><strong>Applied Accounting AAC (40%):</strong> SEC brief issued in Term 2 of 6th Year, followed by a <strong>3-hour supervised digital session</strong> on assessment day.</li>
+          <li><strong>No JC prerequisite:</strong> Built from fundamentals up.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-top: 4px solid var(--belvedere-crimson);">
+        <span class="badge badge-new">60% Exam • 40% Investigation</span>
+        <h3 style="font-family: Georgia, serif; margin-top: 0.45rem; color: var(--belvedere-slate-dark);">Agricultural Science (LC)</h3>
+        <div class="diff-box">
+          <strong>Key Shift:</strong> Practical investigation weighting increases from 25% to <strong>40%</strong> via a Common Brief <em>Agricultural Science in Practice Investigation</em>.
+        </div>
+        <ul style="padding-left: 1.15rem; font-size: 0.89rem; color: #334155;">
+          <li><strong>4 Strands:</strong> Scientific Method &amp; Farm Safety; Soils; Crops (incl. Irish grasslands); Animals.</li>
+          <li><strong>Practical Work:</strong> 19 Specified Practical Activities for all students + 3 additional HL activities.</li>
+          <li><strong>Agri-Food Sector:</strong> Supports careers in food science, veterinary/animal science, and sustainability.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-top: 4px solid var(--belvedere-crimson);">
+        <span class="badge badge-new">60% Exam • 40% RSR</span>
+        <h3 style="font-family: Georgia, serif; margin-top: 0.45rem; color: var(--belvedere-slate-dark);">History (LC)</h3>
+        <div class="diff-box">
+          <strong>Key Shift:</strong> Research Study Report (RSR) doubles from 20% to <strong>40%</strong>, with updated chronological coverage up to <strong>2009</strong> (introduced Sept 2027, first exam June 2029).
+        </div>
+        <ul style="padding-left: 1.15rem; font-size: 0.89rem; color: #334155;">
+          <li><strong>4 Strands:</strong> Historical Inquiry; Source Investigations; Ireland (1879–2009); The World (1917–2009).</li>
+          <li><strong>RSR (40%):</strong> Individual historical investigation responding to an SEC brief, submitted in 6th Year at both HL and OL.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="border-top: 4px solid var(--belvedere-crimson);">
+        <span class="badge badge-new">50% Performance • 50% Written</span>
+        <h3 style="font-family: Georgia, serif; margin-top: 0.45rem; color: var(--belvedere-slate-dark);">Music (LC)</h3>
+        <div class="diff-box">
+          <strong>Key Shift:</strong> Streamlined 2-component structure (50% Performance including an original composition + 50% Written/Listening) across 2 interconnected strands and 8 prescribed works.
+        </div>
+        <ul style="padding-left: 1.15rem; font-size: 0.89rem; color: #334155;">
+          <li><strong>2 Strands:</strong> Exploring &amp; Expressing Musical Ideas; Music in Context: Past and Present.</li>
+          <li><strong>Performance (50%):</strong> Solo/group pieces including an original composition + unprepared musical test.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="font-family: Georgia, serif; color: var(--belvedere-slate-dark); margin-bottom: 0.25rem;">New Leaving Certificate Music — 8 Prescribed Works</h3>
+      <p style="font-size: 0.88rem; color: var(--belvedere-muted);">Studied under <em>Music in Context: Past and Present</em> across Baroque, Romantic, Film, Musical Theatre, and Contemporary Irish traditions.</p>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Musical Work</th>
+              <th>Composer</th>
+              <th>Style / Genre</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><em>Dido and Aeneas</em> – Recitative: <em>Thy Hand, Belinda</em>; Aria: <em>When I Am Laid in Earth (Dido’s Lament)</em>; Chorus: <em>With Drooping Wings</em></td>
+              <td>Henry Purcell</td>
+              <td>Baroque Opera</td>
+            </tr>
+            <tr>
+              <td><em>Violin Concerto in A minor</em>, BWV 1041 – Movement I</td>
+              <td>J.S. Bach</td>
+              <td>Baroque</td>
+            </tr>
+            <tr>
+              <td><em>Erlkönig</em> (Op. 1)</td>
+              <td>Franz Schubert</td>
+              <td>Romantic Lied (Art Song)</td>
+            </tr>
+            <tr>
+              <td><em>Symphony No. 9 in E minor – From the New World</em>, Movement IV</td>
+              <td>Antonín Dvořák</td>
+              <td>Late Romantic</td>
+            </tr>
+            <tr>
+              <td><em>Tonight Quintet</em> (<em>West Side Story</em> – Broadway Version)</td>
+              <td>Leonard Bernstein</td>
+              <td>Musical Theatre</td>
+            </tr>
+            <tr>
+              <td><em>E.T. Flying Theme</em></td>
+              <td>John Williams</td>
+              <td>Film Music</td>
+            </tr>
+            <tr>
+              <td><em>Exploding Stars</em></td>
+              <td>Linda Buckley</td>
+              <td>Contemporary Irish</td>
+            </tr>
+            <tr>
+              <td><em>Exploding Bow</em></td>
+              <td>Beoga</td>
+              <td>Contemporary Irish Traditional</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: TY GUIDANCE WORKSHEETS -->
+  <section id="worksheets" class="tab-panel">
+    <div class="card" style="margin-bottom: 1.15rem; border-left: 5px solid var(--belvedere-gold);">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.75rem;">
+        <div>
+          <span class="badge badge-cat">TY Guidance • Subject Choice Session 2</span>
+          <h2 style="font-family: Georgia, serif; color: var(--belvedere-slate-dark); margin-top: 0.3rem;">My Subject Choice Summary &amp; Exploration Worksheets</h2>
+          <p style="font-size: 0.9rem; color: var(--belvedere-muted); margin-top: 0.2rem;">
+            Complete <strong>My Subject Choice Summary</strong> once, then complete a <strong>Subject Choice Exploration Worksheet</strong> for each subject you are considering. Responses save automatically in your browser.
+          </p>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;" class="no-print">
+          <button type="button" class="btn btn-gold" id="exportWorksheetsCsvBtn">Export Worksheets CSV</button>
+          <button type="button" class="btn btn-navy" id="printWorksheetsBtn">Print / Save PDF</button>
+          <button type="button" class="btn btn-outline" style="color: var(--belvedere-crimson-dark); border-color: #f3c2c7;" id="clearWorksheetsBtn">Reset Worksheets</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="ws-subnav no-print">
+      <button type="button" class="active" id="wsTabSummaryBtn">Part A–D: My Subject Choice Summary (Once)</button>
+      <button type="button" id="wsTabExplorationBtn">Sections 1–8: Exploration Worksheets (Per Subject)</button>
+    </div>
+
+    <!-- SUB-PANEL 1: MY SUBJECT CHOICE SUMMARY -->
+    <div id="wsPanelSummary" class="ws-panel active">
+      <div class="ws-sheet">
+        <div class="ws-banner">
+          <div>
+            <div class="ws-kicker">TY Guidance • Subject Choice Session 2</div>
+            <div class="ws-title">My Subject Choice Summary</div>
+            <p style="font-size: 0.88rem; color: var(--belvedere-muted);">Complete this sheet once, then one Exploration Worksheet for each subject</p>
+          </div>
+          <span class="badge badge-cat">Summary Sheet • Complete Once</span>
+        </div>
+
+        <div class="ws-meta-grid">
+          <div class="ws-field">
+            <label for="wsSumName">Name</label>
+            <input type="text" id="wsSumName" placeholder="Student full name" />
+          </div>
+          <div class="ws-field">
+            <label for="wsSumClass">Class</label>
+            <input type="text" id="wsSumClass" placeholder="e.g. TY Loyola" />
+          </div>
+          <div class="ws-field">
+            <label for="wsSumCounsellor">Guidance Counsellor</label>
+            <input type="text" id="wsSumCounsellor" placeholder="Counsellor name" />
+          </div>
+        </div>
+
+        <div class="ws-sec-head">
+          <span class="ws-sec-num">A</span>
+          <span class="ws-sec-title">My subjects in order of priority</span>
+        </div>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th style="width: 48px;">#</th>
+                <th>Subject</th>
+                <th style="width: 130px;">Level</th>
+                <th style="width: 135px;">Worksheet Done</th>
+              </tr>
+            </thead>
+            <tbody id="wsPriorityRows"></tbody>
+          </table>
+        </div>
+
+        <div class="ws-field" style="margin-top: 0.85rem;">
+          <label for="wsBackupChoices">Backup choices if a subject is not available</label>
+          <input type="text" id="wsBackupChoices" placeholder="Enter backup subjects in order of preference..." />
+        </div>
+
+        <div class="ws-sec-head">
+          <span class="ws-sec-num">B</span>
+          <span class="ws-sec-title">Essential requirements check</span>
+        </div>
+        <div class="form-two-col" id="wsEssentialChecks"></div>
+
+        <div class="ws-sec-head">
+          <span class="ws-sec-num">C</span>
+          <span class="ws-sec-title">My concerns or worries</span>
+        </div>
+        <p style="font-size: 0.86rem; color: var(--belvedere-muted); margin-bottom: 0.45rem;">
+          Workload, a Junior Cycle result, a subject I have not studied before
+        </p>
+        <div class="ws-field">
+          <textarea id="wsConcerns" placeholder="Write any concerns or worries about workload, Junior Cycle results, or unfamiliar subjects..."></textarea>
+        </div>
+
+        <div class="ws-sec-head">
+          <span class="ws-sec-num">D</span>
+          <span class="ws-sec-title">Questions for my guidance counsellor</span>
+        </div>
+        <div class="ws-field">
+          <textarea id="wsCounsellorQuestions" placeholder="List questions for your guidance meeting..."></textarea>
+        </div>
+
+        <div class="ws-sig-grid">
+          <div class="ws-field">
+            <label for="wsParentSig">Parent or guardian signature</label>
+            <input type="text" id="wsParentSig" placeholder="Type name / signature" />
+          </div>
+          <div class="ws-field">
+            <label for="wsSumDate">Date</label>
+            <input type="text" id="wsSumDate" placeholder="DD/MM/YYYY" />
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; font-size: 0.8rem; color: var(--belvedere-muted);">
+          <span>Belvedere College SJ • Guidance Department</span>
+          <span>Summary sheet • complete once</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-PANEL 2: SUBJECT CHOICE EXPLORATION WORKSHEETS -->
+    <div id="wsPanelExploration" class="ws-panel">
+      <div class="card" style="margin-bottom: 1rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 0.65rem;">
+          <div>
+            <strong style="color: var(--belvedere-slate-dark);">Active Subject Exploration Sheet:</strong>
+            <span style="font-size: 0.84rem; color: var(--belvedere-muted);"> Switch between your 4 subject exploration sheets or add another subject.</span>
+          </div>
+          <button type="button" class="btn btn-navy" id="addExplorationSheetBtn">+ Add Exploration Sheet</button>
+        </div>
+        <div class="ws-pills" id="wsSheetPills"></div>
+      </div>
+
+      <div id="wsActiveExplorationSheet"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: CAO POINTS & ENTRY GUIDE -->
+  <section id="cao" class="tab-panel">
+    <div class="cao-grid">
+      <div class="card">
+        <h2 style="font-family: Georgia, serif; color: var(--belvedere-slate-dark); margin-bottom: 0.3rem;">CAO Best-6 Points Calculator</h2>
+        <p style="font-size: 0.88rem; color: var(--belvedere-muted); margin-bottom: 1rem;">
+          Calculates your top 6 subjects from one sitting, automatically adding <strong>+25 bonus points</strong> for H6 or higher in Higher Level Maths (when Maths is in your top 6).
+        </p>
+        <div id="caoRows"></div>
+      </div>
+
+      <div>
+        <div class="points-banner">
+          <div style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em;">Estimated CAO Total (Best 6)</div>
+          <div class="big-num" id="caoTotal">0</div>
+          <div id="caoBonusNote" style="font-size: 0.85rem; color: #e2e8f0; margin-top: 0.3rem;">Select grades to calculate points</div>
+        </div>
+
+        <div class="card" style="margin-bottom: 1.25rem;">
+          <h3 style="font-family: Georgia, serif; color: var(--belvedere-slate-dark); margin-bottom: 0.4rem;">Minimum University Entry Requirements</h3>
+          <table>
+            <thead>
+              <tr><th>Institution</th><th>Minimum Matriculation</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>NUI (UCD, UCC, Galway, Maynooth, RCSI, NCAD)</strong></td><td>English, Irish, and a 3rd Language*</td></tr>
+              <tr><td><strong>Trinity College Dublin (TCD)</strong></td><td>English, Maths, and another language (Irish accepted)</td></tr>
+              <tr><td><strong>Dublin City University (DCU)</strong></td><td>English or Irish, and Maths</td></tr>
+              <tr><td><strong>University of Limerick (UL)</strong></td><td>English, Maths, and another language (Irish accepted)</td></tr>
+              <tr><td><strong>Colleges of Education</strong></td><td>Maths, English, and Irish (H4)</td></tr>
+            </tbody>
+          </table>
+          <p style="font-size: 0.8rem; color: var(--belvedere-muted); margin-top: 0.5rem;">*3rd language required for NUI Arts, Humanities, Law, Social Science, Commerce, Medicine &amp; Health Sciences unless exempt.</p>
+        </div>
+
+        <div class="card">
+          <h3 style="font-family: Georgia, serif; color: var(--belvedere-slate-dark); margin-bottom: 0.4rem;">Sample Specific Course Requirements</h3>
+          <table>
+            <thead>
+              <tr><th>Course</th><th>Required Subject &amp; Grade</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Veterinary Medicine (UCD)</td><td>H5 in Chemistry</td></tr>
+              <tr><td>Medicine (RCSI)</td><td>H4 in Chemistry + H4 in Biology or Physics</td></tr>
+              <tr><td>Engineering (UCD)</td><td>H4 in Maths + H6 in a Laboratory Science</td></tr>
+              <tr><td>Dietetics (TUD / TCD)</td><td>H4 in Chemistry</td></tr>
+              <tr><td>Primary Teaching</td><td>H4 in Irish</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- TAB 3: CHOICE BUILDER & CHECKLIST -->
+  <section id="builder" class="tab-panel">
+    <div class="builder-layout">
+      <div class="card">
+        <span class="badge badge-cat">Interactive Option Planner</span>
+        <h2 style="font-family: Georgia, serif; color: var(--belvedere-slate-dark); margin: 0.35rem 0;">Choice Builder &amp; Pathway Checker</h2>
+        <p style="font-size: 0.9rem; color: var(--belvedere-muted); margin-bottom: 1rem;">
+          Test your Senior Cycle option combinations and reserve choices to check laboratory science coverage, third-language requirements, and continuous assessment balance.
+        </p>
+
+        <div id="choiceBuilderControls">
+          <div class="form-row">
+            <label for="coreMfl">Core Modern Foreign Language</label>
+            <select id="coreMfl">
+              <option value="French">French (Core MFL)</option>
+              <option value="German">German (Core MFL)</option>
+              <option value="Spanish">Spanish (Core MFL)</option>
+              <option value="Exempt from 3rd Language">Exempt from 3rd Language</option>
+            </select>
+          </div>
+
+          <div class="form-row" style="background: #eef3f6; padding: 0.75rem; border-radius: 6px;">
+            <label style="display: flex; align-items: center; gap: 0.5rem; margin: 0; cursor: pointer;">
+              <input type="checkbox" id="irishExempt" />
+              I hold an official DES Exemption from Irish (top 3 options + 2 reserves)
+            </label>
+          </div>
+
+          <div id="preferenceSelectors"></div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.75rem;" class="no-print">
+            <button type="button" class="btn btn-navy" id="printBuilderBtn">Print / Save Option Plan</button>
+            <button type="button" class="btn btn-outline" style="color: var(--belvedere-ink);" id="clearFormBtn">Reset Selections</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom: 1.25rem;">
+          <h3 style="font-family: Georgia, serif; color: var(--belvedere-slate-dark); margin-bottom: 0.65rem;">Live Pathway &amp; Workload Analysis</h3>
+          <div id="builderFeedback"></div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-family: Georgia, serif; color: var(--belvedere-slate-dark); margin-bottom: 0.5rem;">9-Point Subject Choice Checklist</h3>
+          <div id="checklistContainer"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong>Belvedere College SJ</strong> • Great Denmark Street, Dublin 1, D01 TK25 • www.belvederecollege.ie
+    </div>
+    <div class="footer-motto">PER VIAS RECTAS • EST. 1832</div>
+  </div>
+</footer>
+
+<div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <button class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script>
+const SUBJECTS = [
+  {
+    id: "accounting",
+    name: "Accounting",
+    category: "Business & Enterprise",
+    isNewSpec: true,
+    isLabScience: false,
+    writtenPct: 60,
+    aacPct: 40,
+    aacLabel: "Applied Accounting AAC (3-hr supervised digital assessment)",
+    summary: "Practical study of financial information, business health, spreadsheets, ethics, sustainability, and informed decision-making.",
+    strands: [
+      "Strand 1: The Fundamentals of Accounting (double-entry, ledgers, accounting cycle, ethics)",
+      "Strand 2: Financial Statements of a Sole Trader (Profit & Loss, Financial Position, ratios)",
+      "Strand 3: Financial Statements of a Limited Company (cash flow, dividends, corporation tax, regulation)",
+      "Strand 4: Informed Decision Making (costing, break-even, budgets, evaluating alternatives)"
+    ],
+    assessment: "60% Written Examination (HL/OL) + 40% Applied Accounting AAC: SEC brief issued in Term 2 of 6th Year, completed during a 3-hour supervised digital spreadsheet session.",
+    careers: ["Chartered/Management Accountancy", "Banking & Finance", "Actuarial & Risk Analysis", "Business Management", "Law & Entrepreneurship"],
+    note: "Updated Dec 2026 specification (planned introduction no earlier than Sept 2027). No Junior Cycle Business required."
+  },
+  {
+    id: "ag-science",
+    name: "Agricultural Science",
+    category: "STEM & Sciences",
+    isNewSpec: true,
+    isLabScience: true,
+    writtenPct: 60,
+    aacPct: 40,
+    aacLabel: "Ag Science in Practice Investigation (Common Brief)",
+    summary: "Scientific study of modern sustainable agriculture, soils, crops, grasslands, animal physiology, genetics, and agri-food innovation.",
+    strands: [
+      "Strand 1: Scientific Method and Farm Safety",
+      "Strand 2: Soils (formation, physical, chemical & biological properties)",
+      "Strand 3: Crops (plant physiology, genetics, Irish grasslands, food/forage/catch crops)",
+      "Strand 4: Animals (nutrition, digestion, reproduction, dairy, beef, sheep & pig production)"
+    ],
+    assessment: "60% Written Examination (HL/OL) + 40% Agricultural Science in Practice Investigation (Common Brief), supported by 19 mandatory practical activities (+3 for HL).",
+    careers: ["Agri-Food & Enterprise Management", "Food Science & Nutrition", "Veterinary & Animal Science", "Environmental Consultancy", "Horticulture & Research"],
+    note: "Updated Dec 2026 specification increases practical investigation weighting from 25% to 40%. Recognised as a laboratory science for most university courses."
+  },
+  {
+    id: "ancient-greek",
+    name: "Ancient Greek",
+    category: "Languages & Classics",
+    isNewSpec: false,
+    isLabScience: false,
+    writtenPct: 60,
+    aacPct: 40,
+    aacLabel: "Research Study Report (1,700 words)",
+    summary: "Study of the Ancient Greek language, literature, and the history and culture of 5th-century Athens through prescribed texts and unseen comprehension.",
+    strands: [
+      "Core Capstone Text (e.g. Euripides) studied in extract and wider literary context",
+      "Historical & cultural background of 5th-century Athens",
+      "Language acquisition (~800-word vocabulary) via unseen texts and comprehensions"
+    ],
+    assessment: "60% Written Examination (2.5 hours) + 40% Research Study Report (1,700 words completed over 9 months from Jan of 5th Year to Nov of 6th Year).",
+    careers: ["Classics & Humanities", "Law & Diplomatic Corps", "Teaching & Academia", "Journalism & Public Policy"],
+    note: "No prior knowledge of Ancient Greek required; can be started from scratch in 5th Year."
+  },
+  {
+    id: "applied-maths",
+    name: "Applied Mathematics",
+    category: "STEM & Sciences",
+    isNewSpec: false,
+    isLabScience: false,
+    writtenPct: 80,
+    aacPct: 20,
+    aacLabel: "Mathematical Modelling Project",
+    summary: "Mathematical modelling of real-world physical, mechanical, network, and discrete-time systems using calculus, vectors, and algorithms.",
+    strands: [
+      "Linear Motion, Projectiles, Newton's Laws & Connected Particles",
+      "Impacts, Collisions & Circular Motion",
+      "Difference & Differential Equations (discrete and continuous modelling)",
+      "Networks, Graphs & Optimal Paths (including Dijkstra's Algorithm)"
+    ],
+    assessment: "80% Written Examination + 20% Mathematical Modelling Project.",
+    careers: ["Engineering", "Theoretical Physics & Robotics", "Data Science & AI", "Quantitative Finance & Economics"],
+    note: "Pairs strongly with Higher Level Maths and Physics."
+  },
+  {
+    id: "art",
+    name: "Art",
+    category: "Creative & Practical",
+    isNewSpec: false,
+    isLabScience: false,
+    writtenPct: 30,
+    aacPct: 70,
+    aacLabel: "Coursework Workbook + 2 Realised Artefacts",
+    summary: "Investigative, creative, and technical practice across fine art, design, digital media, and Visual Studies (Irish, European, and contemporary art).",
+    strands: [
+      "Practical Coursework (12-week school project + 5-hour invigilated practical exam after Easter)",
+      "Visual Studies Section 1: Today's World (galleries & contemporary practice)",
+      "Visual Studies Section 2 & 3: European Art (11th–20th C) & Irish Art (2000 BC–20th C)"
+    ],
+    assessment: "70% Practical Coursework & Artefacts (completed by April of 6th Year) + 30% Written Visual Studies Paper (2.5 hours in June).",
+    careers: ["Architecture & Industrial Design", "Animation, Film & Game Design", "Graphic, Web & Fashion Design", "Fine Art & Art History"],
+    note: "Junior Cycle Art is not essential. Optional portfolio workshops are facilitated in the College."
+  },
+  {
+    id: "biology",
+    name: "Biology",
+    category: "STEM & Sciences",
+    isNewSpec: false,
+    isLabScience: true,
+    writtenPct: 60,
+    aacPct: 40,
+    aacLabel: "Biology in Practice Investigation",
+    summary: "Study of living organisms, cellular processes, genetics, human physiology, ecology, and sustainability through inquiry and experimentation.",
+    strands: [
+      "Unifying Strand: Nature of Science (inquiry, data analysis, ethics)",
+      "Strand 1: Organisation of Life (cells, biomolecules, genetics, evolution)",
+      "Strand 2: Structures & Processes of Life (photosynthesis, respiration, enzymes, homeostasis)",
+      "Strand 3: Interactions of Life (ecosystems, nutrient cycles, sustainability, health)"
+    ],
+    assessment: "60% Written Examination (HL/OL) + 40% Biology in Practice Investigation (brief issued Jan of 5th Year; primary & secondary data report).",
+    careers: ["Medicine, Dentistry & Nursing", "Physiotherapy & Sports Science", "Biotechnology & Biomedical Engineering", "Marine Biology, Zoology & Forensics"],
+    note: "Essential or strongly recommended for most health, medical, and life science degrees."
+  },
+  {
+    id: "business",
+    name: "Business",
+    category: "Business & Enterprise",
+    isNewSpec: false,
+    isLabScience: false,
+    writtenPct: 60,
+    aacPct: 40,
+    aacLabel: "Business Alive Investigative Study",
+    summary: "Explores how enterprises are created, led, financed, and regulated locally, nationally, and globally, alongside consumer and employee rights.",
+    strands: [
+      "Strand 1: Exploring the Business Environment (stakeholders, EU/national policy, global trade)",
+      "Strand 2: Understanding Enterprise (idea generation, marketing, finance, risk)",
+      "Strand 3: Leading in Business (leadership, management, communication)",
+      "Strand 4: Being Informed & Making Informed Decisions (consumer rights, saving, borrowing)"
+    ],
+    assessment: "60% Written Examination + 40% Business Alive Investigative Study (research, analysis, and recommendations on a business issue).",
+    careers: ["Commerce & Management", "Marketing & Human Resources", "Entrepreneurship", "Finance, Law & Consulting"],
+    note: "Broad, practical foundation for any commercial or management degree."
+  },
+  {
+    id: "chemistry",
+    name: "Chemistry",
+    category: "STEM & Sciences",
+    isNewSpec: false,
+    isLabScience: true,
+    writtenPct: 60,
+    aacPct: 40,
+    aacLabel: "Chemistry in Practice Investigation (1,500-word report)",
+    summary: "Integrates laboratory investigation with atomic structure, bonding, energetics, reaction rates, organic chemistry, and green chemistry.",
+    strands: [
+      "Unifying Strand: The Nature of Science",
+      "Strand 1: Nature of Matter (atomic theory, periodic trends, bonding, shapes)",
+      "Strand 2: Behaviour of Matter (stoichiometry, titrations, rates, equilibrium, acids/bases, redox)",
+      "Strand 3 & 4: Interactions of Matter & Matter in Our World (organic, polymers, pharmaceuticals, green chemistry)"
+    ],
+    assessment: "60% Written Examination (2.5 hours, HL/OL) + 40% Chemistry in Practice Investigation (brief issued Jan of 5th Year; 1,500-word lab report).",
+    careers: ["Medicine, Pharmacy & Veterinary Medicine", "Chemical & Process Engineering", "Pharmaceuticals & Biotechnology", "Environmental & Materials Science"],
+    note: "Specifically required (often at H4/H5) for Veterinary Medicine (UCD), Medicine (RCSI), and Dietetics (TCD/TUD)."
+  },
+  {
+    id: "classical-studies",
+    name: "Classical Studies",
+    category: "Humanities & Social",
+    isNewSpec: false,
+    isLabScience: false,
+    writtenPct: 80,
+    aacPct: 20,
+    aacLabel: "Research Study Report (1,700 words)",
+    summary: "Explores the literature, history, philosophy, drama, and art/architecture of Ancient Greece and Rome in English translation.",
+    strands: [
+      "The World of Heroes (Homer's Odyssey & Virgil's Aeneid)",
+      "Drama & Spectacle (Greek Tragedy: Medea or Oedipus the King)",
+      "Power & Identity (Alexander the Great via Arrian & Plutarch)",
+      "Gods & Humans (Plato's Crito, Horace, and Greek/Roman Art & Architecture)"
+    ],
+    assessment: "80% Written Examination (2.5 hours) + 20% Research Study Report (1,700-word essay completed over 9 months).",
+    careers: ["Law & Politics", "Arts, History & Philosophy", "Journalism & Media", "Civil Service & Education"],
+    note: "No knowledge of Latin or Ancient Greek required; all texts studied in English."
+  },
+  {
+    id: "computer-science",
+    name: "Computer Science",
+    category: "STEM & Sciences",
+    isNewSpec: false,
+    isLabScience: false,
+    writtenPct: 70,
+    aacPct: 30,
+    aacLabel: "Coursework Project & Digital Portfolio",
+    summary: "Covers computational thinking, Python programming, web development (HTML/CSS), data systems, networks, cybersecurity, and AI ethics.",
+    strands: [
+      "Computational Thinking, Algorithms & Problem Decomposition",
+      "Programming & Software Design (Python, simulations, testing)",
+      "Computer Systems, Hardware, Data Representation & Networks",
+      "Web Development (HTML/CSS), Ethics, Cybersecurity & Artificial Intelligence"
+    ],
+    assessment: "70% Computer-Based Examination + 30% Coursework Project (Digital Media Literacy e-portfolio, Discover CS, and Advanced Coding tasks).",
+    careers: ["Software Engineering & AI", "Cybersecurity & Cloud Systems", "Data Analytics", "Game & App Development"],
+    note: "Recognised as a science subject for entry to many Irish engineering and computing degrees."
+  },
+  {
+    id: "economics",
+    name: "Economics",
+    category: "Business & Enterprise",
+    isNewSpec: false,
+    isLabScience: false,
+    writtenPct: 80,
+    aacPct: 20,
+    aacLabel: "Economics Research Project (Oct/Nov 6th Year)",
+    summary: "Examines how individuals, firms, and governments allocate scarce resources across Microeconomics and Macroeconomics.",
+    strands: [
+      "Microeconomics: Demand/Supply, Elasticity, Costs of Production, Market Structures",
+      "Macroeconomics: Inflation, Unemployment, National Debt, Fiscal Policy, International Trade & Monetary Union"
+    ],
+    assessment: "80% Written Examination + 20% Research Project completed in October/November of 6th Year.",
+    careers: ["Economist & Policy Advisor", "Actuarial & Financial Risk Analyst", "Chartered Accountancy & Banking", "Data & Market Analytics"],
+    note: "Requires analytical thinking and strong definition precision rather than advanced mathematics."
+  },
+  {
+    id: "french-option",
+    name: "French (as 2nd MFL Option)",
+    category: "Languages & Classics",
+    isNewSpec: false,
+    isLabScience: false,
+    writtenPct: 75,
+    aacPct: 25,
+    aacLabel: "Oral Examination (Easter, 6th Year)",
+    summary: "Available as an optional second Modern Foreign Language (subject to demand) for students taking German or Spanish as their core MFL.",
+    strands: [
+      "Oral Communication & Interactive Roleplay/Document Discussion",
+      "Aural (Listening) & Reading Comprehension",
+      "Written Expression & Cultural Awareness"
+    ],
+    assessment: "Oral Examination (~25%) + Aural & Written Papers (~75%) at Higher or Ordinary Level.",
+    careers: ["International Business & Law", "European Union Institutions & Diplomacy", "Translation, Media & Tourism"],
+    note: "Subject to sufficient student demand when taken as a second MFL."
+  },
+  {
+    id: "geography",
+    name: "Geography",
+    category: "Humanities & Social",
+    isNewSpec: false,
+    isLabScience: false,
+    writtenPct: 60,
+    aacPct: 40,
+    aacLabel: "Additional Assessment Component (Field Study)",
+    summary: "Bridges physical and human sciences to examine Earth's landscapes, climate change, geopolitics, urbanisation, GIS, and resource sustainability.",
+    strands: [
+      "Physical Geography & Environmental Processes",
+      "Human Geography, Migration, Urbanisation & Geopolitics",
+      "Geographical Information Systems (GIS), Spatial Data & Fieldwork Investigation"
+    ],
+    assessment: "60% Written Examination + 40% Additional Assessment Component (Field Study; new specification commencing Sept 2026).",
+    careers: ["Urban Planning & Architecture", "Environmental & Coastal Engineering", "GIS & Data Mapping Specialist", "Risk & Management Consultancy"],
+    note: "Recognised as a science subject by Trinity College Dublin for Science/Pharmacy entry."
+  },
+  {
+    id: "history",
+    name: "History",
+    category: "Humanities & Social",
+    isNewSpec: true,
+    isLabScience: false,
+    writtenPct: 60,
+    aacPct: 40,
+    aacLabel: "Research Study Report (Doubled to 40%)",
+    summary: "Critical investigation of modern Irish (1879–2009) and global (1917–2009) history using primary sources, media literacy, and independent research.",
+    strands: [
+      "Strand 1: Historical Inquiry (research questions, evaluating bias & interpretations)",
+      "Strand 2: Source Investigations (documents, cartoons, speeches, photographs)",
+      "Strand 3: Ireland, 1879–2009 (Independence, Partition, Republic, The Troubles & Peace Process)",
+      "Strand 4: The World, 1917–2009 (Dictatorships, WWII, Holocaust, Cold War, Decolonisation)"
+    ],
+    assessment: "60% Written Examination (HL/OL) + 40% Research Study Report (individual historical investigation submitted in 6th Year).",
+    careers: ["Law & Public Policy", "Journalism, Media & Publishing", "Diplomacy & International Relations", "Business, Civil Service & Academia"],
+    note: "Updated Dec 2026 specification (Sept 2027 entry / June 2029 exam) doubles the RSR from 20% to 40%."
+  },
+  {
+    id: "home-economics",
+    name: "Home Economics",
+    category: "Creative & Practical",
+    isNewSpec: false,
+    isLabScience: false,
+    writtenPct: 80,
+    aacPct: 20,
+    aacLabel: "Practical Food Studies Journal (4 Assignments)",
+    summary: "Combines food science and nutrition (45%), resource/consumer management (25%), social studies (10%), and one chosen elective (20%).",
+    strands: [
+      "Core 1: Food Studies & Nutrition (45%)",
+      "Core 2: Resource Management & Consumer Studies (25%)",
+      "Core 3: Social Studies (10%)",
+      "Elective (20%): Home Design & Management OR Textiles/Fashion OR Social Studies"
+    ],
+    assessment: "80% Written Examination + 20% Practical Food Studies Journal (4 SEC assignments completed in 5th Year and submitted Oct of 6th Year).",
+    careers: ["Dietetics, Nutrition & Food Science", "Sports Nutrition & Health Promotion", "Hospitality, Culinary Arts & An Bord Bia", "Interior Design, Fashion & Social Care"],
+    note: "Overlaps well with Biology and Chemistry; Junior Cycle Home Economics is not required."
+  },
+  {
+    id: "latin",
+    name: "Latin",
+    category: "Languages & Classics",
+    isNewSpec: false,
+    isLabScience: false,
+    writtenPct: 60,
+    aacPct: 40,
+    aacLabel: "Research Study Report (1,700 words)",
+    summary: "Study of the Latin language, Roman literature (such as Virgil), and the history and culture of Imperial Rome under Augustus.",
+    strands: [
+      "Core Capstone Text (e.g. Virgil) studied in detail and literary context",
+      "Historical & cultural background of Imperial Rome (Augustus)",
+      "Language study (~900-word vocabulary) via unseen texts and comprehensions"
+    ],
+    assessment: "60% Written Examination (2.5 hours) + 40% Research Study Report (1,700 words completed over 9 months).",
+    careers: ["Law & Legal Studies", "Modern Languages & Linguistics", "Arts, History & Diplomacy", "Business & Postgraduate Conversion"],
+    note: "No prior knowledge of Latin required; can be started in 5th Year."
+  },
+  {
+    id: "music",
+    name: "Music",
+    category: "Creative & Practical",
+    isNewSpec: true,
+    isLabScience: false,
+    writtenPct: 50,
+    aacPct: 50,
+    aacLabel: "Music Performance (incl. Original Composition)",
+    summary: "Balances practical music-making, composition, and music technology with listening and analysis across 8 prescribed works.",
+    strands: [
+      "Strand 1: Exploring & Expressing Musical Ideas (composing, solo/group performing, improvisation, music tech, Irish trad)",
+      "Strand 2: Music in Context: Past and Present (8 prescribed works from Purcell & Bach to John Williams, Linda Buckley & Beoga)"
+    ],
+    assessment: "50% Music Performance (solo/group pieces including an original composition + unprepared test) + 50% Written Examination.",
+    careers: ["Performance & Music Production", "Film, TV & Video Game Composition", "Sound Engineering & Technology", "Music Education, Therapy & Management"],
+    note: "Updated Dec 2026 specification introduces a 50/50 split and 8 new prescribed works. JC Music helpful but not mandatory."
+  },
+  {
+    id: "pe",
+    name: "Physical Education (LCPE)",
+    category: "Creative & Practical",
+    isNewSpec: false,
+    isLabScience: false,
+    writtenPct: 50,
+    aacPct: 50,
+    aacLabel: "Physical Education Project (AAC)",
+    summary: "Combines practical athletic performance and data-driven training analysis with exercise physiology, sports psychology, and sociology of sport.",
+    strands: [
+      "Strand 1: Skill Learning, Participation & Performance",
+      "Strand 2: Physical & Psychological Demands of Performance (anatomy, FITT, nutrition, mindset)",
+      "Strand 3: Factors Influencing Participation in Physical Activity (ethics, media, technology, inclusion)"
+    ],
+    assessment: "50% Written Examination (HL/OL) + 50% Physical Education Project (AAC: goal-setting, training, video/data performance analysis).",
+    careers: ["Physiotherapy & Athletic Therapy", "Sports Science & Strength/Conditioning", "PE Teaching & Coaching", "Sports Management & Health Promotion"],
+    note: "Ideal for students actively involved in sport who enjoy applied science and practical coursework."
+  },
+  {
+    id: "physics",
+    name: "Physics",
+    category: "STEM & Sciences",
+    isNewSpec: false,
+    isLabScience: true,
+    writtenPct: 60,
+    aacPct: 40,
+    aacLabel: "Physics Research Investigation & Presentation",
+    summary: "Explores the fundamental laws governing matter, energy, forces, waves, electromagnetism, and modern atomic/quantum physics.",
+    strands: [
+      "Unifying Strand: The Nature of Science",
+      "Forces and Motion (kinematics, dynamics, energy, power)",
+      "Wave Motion & Energy Transfer (sound, light, optics)",
+      "Electric & Magnetic Fields + Modern Physics (atomic, nuclear & quantum)"
+    ],
+    assessment: "60% Written Examination + 40% Investigative Project (experimental research, data analysis, written report, and presentation).",
+    careers: ["Mechanical, Electrical & Civil Engineering", "Medical Physics & Healthcare Tech", "Computational Physics & Data Science", "Renewable Energy, Finance & Tech"],
+    note: "Strongly recommended for Engineering, Physics, and Computer Science degrees."
+  },
+  {
+    id: "spanish-option",
+    name: "Spanish (as 2nd MFL Option)",
+    category: "Languages & Classics",
+    isNewSpec: false,
+    isLabScience: false,
+    writtenPct: 75,
+    aacPct: 25,
+    aacLabel: "Oral Examination (Easter, 6th Year)",
+    summary: "Available as an optional second Modern Foreign Language (subject to demand) for students taking French or German as their core MFL.",
+    strands: [
+      "Oral Communication & Interactive Roleplay/Topic Discussion",
+      "Aural (Listening) & Reading Comprehension",
+      "Written Expression & Hispanic Cultural Context"
+    ],
+    assessment: "Oral Examination (~25%) + Aural & Written Papers (~75%) at Higher or Ordinary Level.",
+    careers: ["Global Business & Trade", "International Law & Diplomacy", "Translation, Journalism & Tourism"],
+    note: "Subject to sufficient student demand when taken as a second MFL."
+  }
+];
+
+const SAMPLE_COHORT = [
+  { id: "seed-1", studentName: "Liam Byrne", tutorGroup: "TY Loyola", studentEmail: "l.byrne@belvederecollege.ie", irishExemption: "No", coreMfl: "French", careerIdeas: "Engineering", preferences: [
+    { rank: "1st Preference (Option 1)", subject: "Physics", split: "60% Written / 40% AAC" },
+    { rank: "2nd Preference (Option 2)", subject: "Applied Mathematics", split: "80% Written / 20% AAC" },
+    { rank: "3rd Preference (Option 3)", subject: "Computer Science", split: "70% Written / 30% AAC" },
+    { rank: "4th Preference (Reserve Choice)", subject: "Economics", split: "80% Written / 20% AAC" }
+  ], timestamp: "10 Dec 2026, 09:15" },
+  { id: "seed-2", studentName: "Cian Gallagher", tutorGroup: "TY Loyola", studentEmail: "c.gallagher@belvederecollege.ie", irishExemption: "No", coreMfl: "Spanish", careerIdeas: "Medicine", preferences: [
+    { rank: "1st Preference (Option 1)", subject: "Biology", split: "60% Written / 40% AAC" },
+    { rank: "2nd Preference (Option 2)", subject: "Chemistry", split: "60% Written / 40% AAC" },
+    { rank: "3rd Preference (Option 3)", subject: "History", split: "60% Written / 40% AAC" },
+    { rank: "4th Preference (Reserve Choice)", subject: "Geography", split: "60% Written / 40% AAC" }
+  ], timestamp: "10 Dec 2026, 09:42" },
+  { id: "seed-3", studentName: "Rory Kavanagh", tutorGroup: "TY Kostka", studentEmail: "r.kavanagh@belvederecollege.ie", irishExemption: "No", coreMfl: "French", careerIdeas: "Commerce & Finance", preferences: [
+    { rank: "1st Preference (Option 1)", subject: "Accounting", split: "60% Written / 40% AAC" },
+    { rank: "2nd Preference (Option 2)", subject: "Economics", split: "80% Written / 20% AAC" },
+    { rank: "3rd Preference (Option 3)", subject: "Business", split: "60% Written / 40% AAC" },
+    { rank: "4th Preference (Reserve Choice)", subject: "History", split: "60% Written / 40% AAC" }
+  ], timestamp: "10 Dec 2026, 10:18" },
+  { id: "seed-4", studentName: "Eoin Doyle", tutorGroup: "TY Kostka", studentEmail: "e.doyle@belvederecollege.ie", irishExemption: "No", coreMfl: "German", careerIdeas: "Law & Policy", preferences: [
+    { rank: "1st Preference (Option 1)", subject: "History", split: "60% Written / 40% AAC" },
+    { rank: "2nd Preference (Option 2)", subject: "Economics", split: "80% Written / 20% AAC" },
+    { rank: "3rd Preference (Option 3)", subject: "Classical Studies", split: "80% Written / 20% AAC" },
+    { rank: "4th Preference (Reserve Choice)", subject: "Business", split: "60% Written / 40% AAC" }
+  ], timestamp: "10 Dec 2026, 11:05" },
+  { id: "seed-5", studentName: "Fionn Walsh", tutorGroup: "TY Clongowes", studentEmail: "f.walsh@belvederecollege.ie", irishExemption: "No", coreMfl: "French", careerIdeas: "Architecture & Design", preferences: [
+    { rank: "1st Preference (Option 1)", subject: "Art", split: "30% Written / 70% AAC" },
+    { rank: "2nd Preference (Option 2)", subject: "Physics", split: "60% Written / 40% AAC" },
+    { rank: "3rd Preference (Option 3)", subject: "Geography", split: "60% Written / 40% AAC" },
+    { rank: "4th Preference (Reserve Choice)", subject: "Business", split: "60% Written / 40% AAC" }
+  ], timestamp: "10 Dec 2026, 12:30" },
+  { id: "seed-6", studentName: "Oisín Kelly", tutorGroup: "TY Clongowes", studentEmail: "o.kelly@belvederecollege.ie", irishExemption: "No", coreMfl: "Spanish", careerIdeas: "Sports Science & Physio", preferences: [
+    { rank: "1st Preference (Option 1)", subject: "Physical Education (LCPE)", split: "50% Written / 50% AAC" },
+    { rank: "2nd Preference (Option 2)", subject: "Biology", split: "60% Written / 40% AAC" },
+    { rank: "3rd Preference (Option 3)", subject: "Business", split: "60% Written / 40% AAC" },
+    { rank: "4th Preference (Reserve Choice)", subject: "Geography", split: "60% Written / 40% AAC" }
+  ], timestamp: "10 Dec 2026, 13:14" },
+  { id: "seed-7", studentName: "Tadhg Ryan", tutorGroup: "3rd Year A", studentEmail: "t.ryan@belvederecollege.ie", irishExemption: "No", coreMfl: "French", careerIdeas: "Veterinary / Food Science", preferences: [
+    { rank: "1st Preference (Option 1)", subject: "Agricultural Science", split: "60% Written / 40% AAC" },
+    { rank: "2nd Preference (Option 2)", subject: "Biology", split: "60% Written / 40% AAC" },
+    { rank: "3rd Preference (Option 3)", subject: "Chemistry", split: "60% Written / 40% AAC" },
+    { rank: "4th Preference (Reserve Choice)", subject: "Economics", split: "80% Written / 20% AAC" }
+  ], timestamp: "10 Dec 2026, 14:02" },
+  { id: "seed-8", studentName: "Darragh McCarthy", tutorGroup: "3rd Year A", studentEmail: "d.mccarthy@belvederecollege.ie", irishExemption: "No", coreMfl: "German", careerIdeas: "Software & AI", preferences: [
+    { rank: "1st Preference (Option 1)", subject: "Computer Science", split: "70% Written / 30% AAC" },
+    { rank: "2nd Preference (Option 2)", subject: "Applied Mathematics", split: "80% Written / 20% AAC" },
+    { rank: "3rd Preference (Option 3)", subject: "Accounting", split: "60% Written / 40% AAC" },
+    { rank: "4th Preference (Reserve Choice)", subject: "Physics", split: "60% Written / 40% AAC" }
+  ], timestamp: "10 Dec 2026, 15:20" },
+  { id: "seed-9", studentName: "Senan O'Connor", tutorGroup: "3rd Year B", studentEmail: "s.oconnor@belvederecollege.ie", irishExemption: "No", coreMfl: "French", careerIdeas: "Music & Media", preferences: [
+    { rank: "1st Preference (Option 1)", subject: "Music", split: "50% Written / 50% AAC" },
+    { rank: "2nd Preference (Option 2)", subject: "History", split: "60% Written / 40% AAC" },
+    { rank: "3rd Preference (Option 3)", subject: "Business", split: "60% Written / 40% AAC" },
+    { rank: "4th Preference (Reserve Choice)", subject: "Geography", split: "60% Written / 40% AAC" }
+  ], timestamp: "11 Dec 2026, 08:25" },
+  { id: "seed-10", studentName: "Cathal Brennan", tutorGroup: "3rd Year B", studentEmail: "c.brennan@belvederecollege.ie", irishExemption: "No", coreMfl: "Spanish", careerIdeas: "Nutrition & Health", preferences: [
+    { rank: "1st Preference (Option 1)", subject: "Home Economics", split: "80% Written / 20% AAC" },
+    { rank: "2nd Preference (Option 2)", subject: "Biology", split: "60% Written / 40% AAC" },
+    { rank: "3rd Preference (Option 3)", subject: "Accounting", split: "60% Written / 40% AAC" },
+    { rank: "4th Preference (Reserve Choice)", subject: "Business", split: "60% Written / 40% AAC" }
+  ], timestamp: "11 Dec 2026, 08:50" },
+  { id: "seed-11", studentName: "Rían Kavanagh", tutorGroup: "TY Loyola", studentEmail: "ri.kavanagh@belvederecollege.ie", irishExemption: "No", coreMfl: "French", careerIdeas: "Law & Classics", preferences: [
+    { rank: "1st Preference (Option 1)", subject: "Latin", split: "60% Written / 40% AAC" },
+    { rank: "2nd Preference (Option 2)", subject: "History", split: "60% Written / 40% AAC" },
+    { rank: "3rd Preference (Option 3)", subject: "Economics", split: "80% Written / 20% AAC" },
+    { rank: "4th Preference (Reserve Choice)", subject: "Classical Studies", split: "80% Written / 20% AAC" }
+  ], timestamp: "11 Dec 2026, 09:12" },
+  { id: "seed-12", studentName: "Evan Fitzsimons", tutorGroup: "3rd Year C", studentEmail: "e.fitzsimons@belvederecollege.ie", irishExemption: "Yes (DES Exemption)", coreMfl: "Exempt from 3rd Language", careerIdeas: "Engineering & Business", preferences: [
+    { rank: "1st Preference (Option 1)", subject: "Physics", split: "60% Written / 40% AAC" },
+    { rank: "2nd Preference (Option 2)", subject: "Accounting", split: "60% Written / 40% AAC" },
+    { rank: "3rd Preference (Option 3)", subject: "Business", split: "60% Written / 40% AAC" },
+    { rank: "4th Preference (Option 4 — Irish Replacement)", subject: "Geography", split: "60% Written / 40% AAC" },
+    { rank: "5th Preference (Reserve 1)", subject: "Economics", split: "80% Written / 20% AAC" },
+    { rank: "6th Preference (Reserve 2)", subject: "History", split: "60% Written / 40% AAC" }
+  ], timestamp: "11 Dec 2026, 09:45" }
+];
+
+const STORAGE_KEY = "belvedere_subject_choice_cohort_v1";
+
+const CHECKLIST_QUESTIONS = [
+  "1. Why am I genuinely interested in this subject?",
+  "2. What is the subject actually about at Senior Cycle?",
+  "3. What core strands and topics are covered over 5th & 6th Year?",
+  "4. How is it assessed? (Written exam vs. AAC project, practical, or oral?)",
+  "5. Have I reviewed sample/past Leaving Cert papers and textbooks?",
+  "6. What third-level courses and career paths does this subject link to?",
+  "7. Is it essential or recommended for CAO courses I am considering?",
+  "8. Does the assessment style suit my academic strengths?",
+  "9. Have I discussed my choices with my teachers and Guidance Counsellor?"
+];
+
+const POINTS_SCALE = {
+  H1: 100, H2: 88, H3: 77, H4: 66, H5: 56, H6: 46, H7: 37, H8: 0,
+  O1: 56,  O2: 46, O3: 37, O4: 28, O5: 20, O6: 12, O7: 0,  O8: 0
+};
+
+let compareList = [];
+let latestSubmissionRecord = null;
+let cohortRecords = loadCohort();
+
+function loadCohort() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw === null) return SAMPLE_COHORT.slice();
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : SAMPLE_COHORT.slice();
+  } catch (e) {
+    return SAMPLE_COHORT.slice();
+  }
+}
+
+function saveCohort() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cohortRecords));
+  } catch (e) {
+    console.warn("Could not persist cohort locally:", e);
+  }
+}
+
+function createEl(tag, attrs = {}, children = []) {
+  const el = document.createElement(tag);
+  Object.entries(attrs).forEach(([k, v]) => {
+    if (k === "className") el.className = v;
+    else if (k === "textContent") el.textContent = v;
+    else if (k.startsWith("on") && typeof v === "function") {
+      el.addEventListener(k.slice(2).toLowerCase(), v);
+    } else {
+      el.setAttribute(k, v);
+    }
+  });
+  (Array.isArray(children) ? children : [children]).forEach(c => {
+    if (c === null || c === undefined) return;
+    if (typeof c === "string" || typeof c === "number") {
+      el.appendChild(document.createTextNode(String(c)));
+    } else {
+      el.appendChild(c);
+    }
+  });
+  return el;
+}
+
+function clearNode(el) {
+  while (el.firstChild) el.removeChild(el.firstChild);
+}
+
+/* --- TAB NAVIGATION --- */
+document.querySelectorAll("nav.tabs button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.tab).classList.add("active");
+  });
+});
+
+/* --- SUBJECT EXPLORER RENDER --- */
+function renderSubjects() {
+  const query = document.getElementById("searchInput").value.trim().toLowerCase();
+  const cat = document.getElementById("categoryFilter").value;
+  const newOnly = document.getElementById("newSpecOnly").checked;
+  const grid = document.getElementById("subjectGrid");
+  clearNode(grid);
+
+  const filtered = SUBJECTS.filter(s => {
+    if (newOnly && !s.isNewSpec) return false;
+    if (cat !== "all" && s.category !== cat) return false;
+    if (!query) return true;
+    const hay = [s.name, s.category, s.summary, s.note, ...s.strands, ...s.careers].join(" ").toLowerCase();
+    return hay.includes(query);
+  });
+
+  if (!filtered.length) {
+    grid.appendChild(
+      createEl("div", {
+        className: "card",
+        style: "grid-column: 1/-1; text-align:center; color: var(--belvedere-muted);",
+        textContent: "No subjects match your current filter. Try clearing your search or category filter."
+      })
+    );
+    return;
+  }
+
+  filtered.forEach(s => {
+    const badges = [
+      createEl("span", { className: "badge badge-cat", textContent: s.category })
+    ];
+    if (s.isLabScience) {
+      badges.push(createEl("span", { className: "badge badge-sci", textContent: "Lab Science" }));
+    }
+    if (s.isNewSpec) {
+      badges.push(createEl("span", { className: "badge badge-new", textContent: "Dec 2026 Spec" }));
+    }
+
+    const cmpBox = createEl("input", {
+      type: "checkbox",
+      ...(compareList.includes(s.id) ? { checked: "checked" } : {}),
+      onChange: (ev) => toggleCompare(s.id, ev.target)
+    });
+
+    const card = createEl("article", {
+      className: `subj-card ${s.isNewSpec ? "is-updated" : ""}`
+    }, [
+      createEl("div", {}, [
+        createEl("div", { className: "subj-top" }, [createEl("div", {}, badges)]),
+        createEl("h3", { textContent: s.name }),
+        createEl("p", { className: "subj-desc", textContent: s.summary })
+      ]),
+      createEl("div", {}, [
+        createEl("div", { className: "split-wrap" }, [
+          createEl("div", { className: "split-labels" }, [
+            createEl("span", { style: "color: var(--belvedere-slate);", textContent: `Written: ${s.writtenPct}%` }),
+            createEl("span", { style: "color: var(--belvedere-gold);", textContent: `AAC / Practical: ${s.aacPct}%` })
+          ]),
+          createEl("div", { className: "split-bar" }, [
+            createEl("div", { className: "bar-written", style: `width:${s.writtenPct}%` }),
+            createEl("div", { className: "bar-aac", style: `width:${s.aacPct}%` })
+          ])
+        ]),
+        createEl("div", { className: "card-actions" }, [
+          createEl("button", {
+            className: "btn btn-navy",
+            textContent: "Full Details",
+            onClick: () => openSubjectModal(s.id)
+          }),
+          createEl("label", { className: "compare-check" }, [cmpBox, " Compare"])
+        ])
+      ])
+    ]);
+
+    grid.appendChild(card);
+  });
+}
+
+document.getElementById("searchInput").addEventListener("input", renderSubjects);
+document.getElementById("categoryFilter").addEventListener("change", renderSubjects);
+document.getElementById("newSpecOnly").addEventListener("change", renderSubjects);
+
+/* --- COMPARE LOGIC --- */
+function toggleCompare(id, checkbox) {
+  if (checkbox.checked) {
+    if (compareList.length >= 3) {
+      checkbox.checked = false;
+      alert("You can compare up to 3 subjects at a time.");
+      return;
+    }
+    compareList.push(id);
+  } else {
+    compareList = compareList.filter(x => x !== id);
+  }
+  updateCompareBar();
+}
+
+function updateCompareBar() {
+  const bar = document.getElementById("compareBar");
+  const txt = document.getElementById("compareText");
+  if (compareList.length > 0) {
+    bar.classList.add("visible");
+    const names = compareList.map(id => SUBJECTS.find(s => s.id === id).name).join(", ");
+    txt.textContent = `Selected (${compareList.length}/3): ${names}`;
+  } else {
+    bar.classList.remove("visible");
+  }
+}
+
+document.getElementById("clearCompareBtn").addEventListener("click", () => {
+  compareList = [];
+  updateCompareBar();
+  renderSubjects();
+});
+
+document.getElementById("openCompareBtn").addEventListener("click", () => {
+  if (compareList.length < 2) {
+    alert("Select at least 2 subjects to compare side-by-side.");
+    return;
+  }
+  const items = compareList.map(id => SUBJECTS.find(s => s.id === id));
+
+  const thead = createEl("thead", {}, [
+    createEl("tr", {}, [
+      createEl("th", { textContent: "Feature" }),
+      ...items.map(s => createEl("th", { textContent: `${s.name}${s.isNewSpec ? " (Dec 2026 Spec)" : ""}` }))
+    ])
+  ]);
+
+  const rows = [
+    createEl("tr", {}, [
+      createEl("td", {}, [createEl("strong", { textContent: "Category" })]),
+      ...items.map(s => createEl("td", { textContent: s.category }))
+    ]),
+    createEl("tr", {}, [
+      createEl("td", {}, [createEl("strong", { textContent: "Lab Science" })]),
+      ...items.map(s => createEl("td", { textContent: s.isLabScience ? "Yes" : "No" }))
+    ]),
+    createEl("tr", {}, [
+      createEl("td", {}, [createEl("strong", { textContent: "Written Exam" })]),
+      ...items.map(s => createEl("td", {}, [createEl("strong", { textContent: `${s.writtenPct}%` })]))
+    ]),
+    createEl("tr", {}, [
+      createEl("td", {}, [createEl("strong", { textContent: "AAC / Coursework" })]),
+      ...items.map(s => createEl("td", {}, [
+        createEl("strong", { textContent: `${s.aacPct}%` }),
+        ` — ${s.aacLabel}`
+      ]))
+    ]),
+    createEl("tr", {}, [
+      createEl("td", {}, [createEl("strong", { textContent: "Key Strands" })]),
+      ...items.map(s => createEl("td", {}, [
+        createEl("ul", { style: "padding-left:1rem;" }, s.strands.map(st => createEl("li", { textContent: st })))
+      ]))
+    ]),
+    createEl("tr", {}, [
+      createEl("td", {}, [createEl("strong", { textContent: "Career Links" })]),
+      ...items.map(s => createEl("td", { textContent: s.careers.join(", ") }))
+    ])
+  ];
+
+  openModal([
+    createEl("h2", {
+      style: "font-family: Georgia, serif; color: var(--belvedere-slate-dark); margin-bottom: 0.75rem;",
+      textContent: "Side-by-Side Subject Comparison"
+    }),
+    createEl("div", { style: "overflow-x:auto;" }, [
+      createEl("table", {}, [thead, createEl("tbody", {}, rows)])
+    ])
+  ]);
+});
+
+/* --- SUBJECT MODAL --- */
+function openSubjectModal(id) {
+  const s = SUBJECTS.find(x => x.id === id);
+  const badges = [
+    createEl("span", { className: "badge badge-cat", textContent: s.category })
+  ];
+  if (s.isLabScience) {
+    badges.push(createEl("span", { className: "badge badge-sci", textContent: "Lab Science" }));
+  }
+  if (s.isNewSpec) {
+    badges.push(createEl("span", { className: "badge badge-new", textContent: "Dec 2026 New Specification" }));
+  }
+
+  openModal(
+    createEl("div", {}, [
+      createEl("div", {}, badges),
+      createEl("h2", {
+        style: "font-family: Georgia, serif; color: var(--belvedere-slate-dark); margin-top: 0.45rem;",
+        textContent: `${s.name} — Leaving Certificate`
+      }),
+      createEl("p", { style: "color: var(--belvedere-muted); margin-top: 0.35rem;", textContent: s.summary }),
+      createEl("div", { className: "modal-section" }, [
+        createEl("h4", { textContent: `Assessment Breakdown (${s.writtenPct}% Written / ${s.aacPct}% AAC or Practical)` }),
+        createEl("p", {
+          style: "font-size: 0.9rem; background: #f8fafb; padding: 0.7rem; border-radius: 6px; border: 1px solid var(--belvedere-border);",
+          textContent: s.assessment
+        })
+      ]),
+      createEl("div", { className: "modal-section" }, [
+        createEl("h4", { textContent: "Course Strands & Content" }),
+        createEl("ul", {}, s.strands.map(st => createEl("li", { textContent: st })))
+      ]),
+      createEl("div", { className: "modal-section" }, [
+        createEl("h4", { textContent: "Further Study & Career Pathways" }),
+        createEl("ul", {}, s.careers.map(c => createEl("li", { textContent: c })))
+      ]),
+      createEl("div", { className: "modal-section" }, [
+        createEl("h4", { textContent: "Guidance Note" }),
+        createEl("p", {
+          style: "font-size: 0.88rem; color: var(--belvedere-slate-dark); background: var(--belvedere-gold-light); padding: 0.65rem 0.85rem; border-radius: 6px;",
+          textContent: s.note
+        })
+      ])
+    ])
+  );
+}
+
+function openModal(content) {
+  const container = document.getElementById("modalContent");
+  clearNode(container);
+  (Array.isArray(content) ? content : [content]).forEach(node => container.appendChild(node));
+  document.getElementById("modalBackdrop").classList.add("open");
+}
+
+document.getElementById("closeModalBtn").addEventListener("click", () => {
+  document.getElementById("modalBackdrop").classList.remove("open");
+});
+document.getElementById("modalBackdrop").addEventListener("click", e => {
+  if (e.target.id === "modalBackdrop") document.getElementById("modalBackdrop").classList.remove("open");
+});
+
+/* --- CHOICE BUILDER & SUBMISSION FORM --- */
+function getPreferenceLabels() {
+  const exempt = document.getElementById("irishExempt").checked;
+  return exempt
+    ? [
+        "1st Preference (Top 3 Option 1)",
+        "2nd Preference (Top 3 Option 2)",
+        "3rd Preference (Top 3 Option 3)",
+        "4th Preference (Reserve 1)",
+        "5th Preference (Reserve 2)"
+      ]
+    : [
+        "1st Preference (Top 3 Option 1)",
+        "2nd Preference (Top 3 Option 2)",
+        "3rd Preference (Top 3 Option 3)",
+        "4th Preference (Reserve Choice)"
+      ];
+}
+
+function renderPreferenceSelectors() {
+  const labels = getPreferenceLabels();
+  const holder = document.getElementById("preferenceSelectors");
+  clearNode(holder);
+
+  labels.forEach((lbl, idx) => {
+    const sel = createEl("select", {
+      id: `pref_${idx}`,
+      required: "required",
+      onChange: analyzeChoices
+    }, [
+      createEl("option", { value: "", textContent: "-- Select a Subject --" }),
+      ...SUBJECTS.map(s => createEl("option", {
+        value: s.id,
+        textContent: `${s.name} (${s.writtenPct}/${s.aacPct})`
+      }))
+    ]);
+
+    holder.appendChild(
+      createEl("div", { className: "form-row" }, [
+        createEl("label", { for: `pref_${idx}`, textContent: lbl }),
+        sel
+      ])
+    );
+  });
+  analyzeChoices();
+}
+
+function buildAlert(typeClass, boldPrefix, restText) {
+  return createEl("div", { className: `alert-item ${typeClass}` }, [
+    createEl("strong", { textContent: boldPrefix }),
+    restText
+  ]);
+}
+
+function analyzeChoices() {
+  const mfl = document.getElementById("coreMfl").value;
+  const mainCount = 3;
+  const totalSlots = document.getElementById("irishExempt").checked ? 5 : 4;
+  const feedback = document.getElementById("builderFeedback");
+  clearNode(feedback);
+
+  const chosenIds = [];
+  const allIds = [];
+  for (let i = 0; i < totalSlots; i++) {
+    const val = document.getElementById(`pref_${i}`)?.value;
+    if (val) {
+      allIds.push(val);
+      if (i < mainCount) chosenIds.push(val);
+    }
+  }
+
+  const chosenSubjects = chosenIds.map(id => SUBJECTS.find(s => s.id === id));
+
+  if (new Set(allIds).size !== allIds.length) {
+    feedback.appendChild(
+      buildAlert(
+        "alert-warn",
+        "Duplicate Selection: ",
+        "You have selected the same subject more than once across your preferences/reserves. Each preference must be unique."
+      )
+    );
+  }
+
+  const labSciences = chosenSubjects.filter(s => s.isLabScience);
+  if (labSciences.length === 0) {
+    feedback.appendChild(
+      buildAlert(
+        "alert-warn",
+        "No Laboratory Science Selected: ",
+        "If you are considering Medicine, Engineering, Nursing, Veterinary, or Science degrees, consider including Biology, Chemistry, Physics, or Ag Science."
+      )
+    );
+  } else {
+    feedback.appendChild(
+      buildAlert(
+        "alert-ok",
+        `Laboratory Science Coverage (${labSciences.length}): `,
+        `${labSciences.map(s => s.name).join(", ")}. Keeps STEM and Health Science pathways open.`
+      )
+    );
+  }
+
+  if (mfl === "Exempt from 3rd Language") {
+    feedback.appendChild(
+      buildAlert(
+        "alert-warn",
+        "3rd Language Check: ",
+        "Ensure you hold an official NUI language exemption if applying to NUI Arts, Law, Commerce, Medicine, or Health Sciences."
+      )
+    );
+  } else {
+    feedback.appendChild(
+      buildAlert(
+        "alert-ok",
+        `3rd Language Covered (${mfl}): `,
+        "Meets NUI third-language matriculation requirements."
+      )
+    );
+  }
+
+  if (chosenSubjects.length > 0) {
+    const avgAac = Math.round(chosenSubjects.reduce((acc, s) => acc + s.aacPct, 0) / chosenSubjects.length);
+    feedback.appendChild(
+      createEl("div", { className: "alert-item alert-info" }, [
+        createEl("strong", { textContent: "Continuous Assessment Balance: " }),
+        `Across your ${chosenSubjects.length} selected main options, an average of `,
+        createEl("strong", { textContent: `${avgAac}%` }),
+        " of marks comes from AACs/practicals/orals before June."
+      ])
+    );
+  } else {
+    feedback.appendChild(
+      buildAlert(
+        "alert-info",
+        "",
+        "Select your top option preferences on the left to see real-time course eligibility and coursework balance."
+      )
+    );
+  }
+}
+
+document.getElementById("irishExempt").addEventListener("change", renderPreferenceSelectors);
+document.getElementById("coreMfl").addEventListener("change", analyzeChoices);
+
+/* --- CHOICE BUILDER RESET & PRINT HANDLERS --- */
+function triggerCsvDownload(filename, headers, rows) {
+  const escapeCsv = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const lines = [headers.map(escapeCsv).join(","), ...rows.map(r => r.map(escapeCsv).join(","))];
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+document.getElementById("printBuilderBtn").addEventListener("click", () => window.print());
+document.getElementById("clearFormBtn").addEventListener("click", resetForm);
+
+function resetForm() {
+  document.getElementById("coreMfl").value = "French";
+  document.getElementById("irishExempt").checked = false;
+  renderPreferenceSelectors();
+}
+
+const checklistContainer = document.getElementById("checklistContainer");
+CHECKLIST_QUESTIONS.forEach((q, idx) => {
+  checklistContainer.appendChild(
+    createEl("label", { className: "checklist-item" }, [
+      createEl("input", { type: "checkbox", id: `chk_${idx}`, style: "margin-top:0.25rem;" }),
+      createEl("span", { textContent: q })
+    ])
+  );
+});
+
+/* --- TY GUIDANCE WORKSHEETS (SUMMARY + EXPLORATION) --- */
+const WS_STORAGE_KEY = "belvedere_ty_guidance_worksheets_v1";
+
+const WS_ESSENTIAL_ITEMS = [
+  { id: "eng", label: "English" },
+  { id: "maths", label: "Maths" },
+  { id: "irish", label: "Irish, or I have an exemption" },
+  { id: "mfl", label: "A third language (for many NUI courses)" },
+  { id: "science", label: "A laboratory science" }
+];
+
+const WS_SIX_QUESTIONS = [
+  { key: "enjoy", label: "Do I enjoy it?" },
+  { key: "goodAt", label: "Am I good at it?" },
+  { key: "coursesNeed", label: "Do my future courses need it?" },
+  { key: "fitsOthers", label: "Does it fit my other subjects?" },
+  { key: "afterSchool", label: "Is it connected to what I want to do after school?" },
+  { key: "beyondClassroom", label: "Does my interest go beyond the classroom?" }
+];
+
+function createDefaultExplorationSheet(idx, presetSubject = "") {
+  return {
+    id: `exp-${Date.now()}-${idx}`,
+    subject: presetSubject,
+    level: "",
+    selectorResults: "",
+    mainTopics: "",
+    assessWritten: false,
+    assessCoursework: false,
+    assessPractical: false,
+    assessOral: false,
+    marksDeadlines: "",
+    yearsReviewed: "",
+    whatNoticed: "",
+    courseLinks: [
+      { course: "", college: "", needs: "" },
+      { course: "", college: "", needs: "" },
+      { course: "", college: "", needs: "" }
+    ],
+    sixChecks: Object.fromEntries(WS_SIX_QUESTIONS.map(q => [q.key, ""])),
+    whyChoosing: "",
+    talkedTeacher: "",
+    talkedParent: "",
+    talkedStudent: "",
+    whyWorkHard: "",
+    targetGoal: "",
+    futureHelp: "",
+    counsellorNotes: "",
+    studentSigDate: "",
+    counsellorSig: ""
+  };
+}
+
+function createDefaultWorksheetsState() {
+  return {
+    activeSubTab: "summary",
+    activeExpIndex: 0,
+    summary: {
+      name: "",
+      studentClass: "",
+      counsellor: "",
+      priority: Array.from({ length: 7 }, () => ({ subject: "", level: "", done: false })),
+      backupChoices: "",
+      essentials: Object.fromEntries(WS_ESSENTIAL_ITEMS.map(i => [i.id, false])),
+      concerns: "",
+      counsellorQuestions: "",
+      parentSig: "",
+      date: ""
+    },
+    explorations: [
+      createDefaultExplorationSheet(0, "Biology"),
+      createDefaultExplorationSheet(1, "Accounting"),
+      createDefaultExplorationSheet(2, "History"),
+      createDefaultExplorationSheet(3, "Music")
+    ]
+  };
+}
+
+let wsState = loadWorksheetsState();
+
+function loadWorksheetsState() {
+  try {
+    const raw = localStorage.getItem(WS_STORAGE_KEY);
+    if (!raw) return createDefaultWorksheetsState();
+    const parsed = JSON.parse(raw);
+    const def = createDefaultWorksheetsState();
+    return {
+      ...def,
+      ...parsed,
+      summary: {
+        ...def.summary,
+        ...(parsed.summary || {}),
+        priority: Array.isArray(parsed.summary?.priority) && parsed.summary.priority.length === 7
+          ? parsed.summary.priority
+          : def.summary.priority,
+        essentials: { ...def.summary.essentials, ...(parsed.summary?.essentials || {}) }
+      },
+      explorations: Array.isArray(parsed.explorations) && parsed.explorations.length
+        ? parsed.explorations
+        : def.explorations
+    };
+  } catch (e) {
+    return createDefaultWorksheetsState();
+  }
+}
+
+function saveWorksheetsState() {
+  try {
+    localStorage.setItem(WS_STORAGE_KEY, JSON.stringify(wsState));
+  } catch (e) {
+    console.warn("Could not save worksheets:", e);
+  }
+}
+
+function setWorksheetSubTab(subTab) {
+  wsState.activeSubTab = subTab;
+  saveWorksheetsState();
+  document.getElementById("wsTabSummaryBtn").classList.toggle("active", subTab === "summary");
+  document.getElementById("wsTabExplorationBtn").classList.toggle("active", subTab === "exploration");
+  document.getElementById("wsPanelSummary").classList.toggle("active", subTab === "summary");
+  document.getElementById("wsPanelExploration").classList.toggle("active", subTab === "exploration");
+}
+
+function renderSummarySheet() {
+  document.getElementById("wsSumName").value = wsState.summary.name || "";
+  document.getElementById("wsSumClass").value = wsState.summary.studentClass || "";
+  document.getElementById("wsSumCounsellor").value = wsState.summary.counsellor || "";
+  document.getElementById("wsBackupChoices").value = wsState.summary.backupChoices || "";
+  document.getElementById("wsConcerns").value = wsState.summary.concerns || "";
+  document.getElementById("wsCounsellorQuestions").value = wsState.summary.counsellorQuestions || "";
+  document.getElementById("wsParentSig").value = wsState.summary.parentSig || "";
+  document.getElementById("wsSumDate").value = wsState.summary.date || "";
+
+  const tbody = document.getElementById("wsPriorityRows");
+  clearNode(tbody);
+
+  wsState.summary.priority.forEach((row, idx) => {
+    const subjSelect = createEl("select", {
+      onChange: (e) => {
+        wsState.summary.priority[idx].subject = e.target.value;
+        saveWorksheetsState();
+      }
+    }, [
+      createEl("option", { value: "", textContent: "-- Select Subject --" }),
+      ...SUBJECTS.map(s => createEl("option", {
+        value: s.name,
+        ...(row.subject === s.name ? { selected: "selected" } : {}),
+        textContent: s.name
+      }))
+    ]);
+
+    const hBox = createEl("input", {
+      type: "checkbox",
+      ...(row.level === "H" ? { checked: "checked" } : {}),
+      onChange: (e) => {
+        wsState.summary.priority[idx].level = e.target.checked ? "H" : "";
+        saveWorksheetsState();
+        renderSummarySheet();
+      }
+    });
+
+    const oBox = createEl("input", {
+      type: "checkbox",
+      ...(row.level === "O" ? { checked: "checked" } : {}),
+      onChange: (e) => {
+        wsState.summary.priority[idx].level = e.target.checked ? "O" : "";
+        saveWorksheetsState();
+        renderSummarySheet();
+      }
+    });
+
+    const doneBox = createEl("input", {
+      type: "checkbox",
+      ...(row.done ? { checked: "checked" } : {}),
+      onChange: (e) => {
+        wsState.summary.priority[idx].done = e.target.checked;
+        saveWorksheetsState();
+      }
+    });
+
+    tbody.appendChild(
+      createEl("tr", {}, [
+        createEl("td", {}, [createEl("strong", { textContent: String(idx + 1) })]),
+        createEl("td", {}, [subjSelect]),
+        createEl("td", {}, [
+          createEl("label", { className: "ws-check-inline", style: "margin-right:0.45rem;" }, [hBox, " H"]),
+          createEl("label", { className: "ws-check-inline", style: "margin-right:0;" }, [oBox, " O"])
+        ]),
+        createEl("td", { style: "text-align:center;" }, [doneBox])
+      ])
+    );
+  });
+
+  const essHolder = document.getElementById("wsEssentialChecks");
+  clearNode(essHolder);
+  WS_ESSENTIAL_ITEMS.forEach(item => {
+    const cb = createEl("input", {
+      type: "checkbox",
+      ...(wsState.summary.essentials[item.id] ? { checked: "checked" } : {}),
+      onChange: (e) => {
+        wsState.summary.essentials[item.id] = e.target.checked;
+        saveWorksheetsState();
+      }
+    });
+    essHolder.appendChild(
+      createEl("label", { className: "checklist-item", style: "cursor:pointer; margin:0;" }, [
+        cb,
+        createEl("span", { textContent: item.label })
+      ])
+    );
+  });
+}
+
+function bindSummaryInputs() {
+  const map = [
+    ["wsSumName", "name"],
+    ["wsSumClass", "studentClass"],
+    ["wsSumCounsellor", "counsellor"],
+    ["wsBackupChoices", "backupChoices"],
+    ["wsConcerns", "concerns"],
+    ["wsCounsellorQuestions", "counsellorQuestions"],
+    ["wsParentSig", "parentSig"],
+    ["wsSumDate", "date"]
+  ];
+  map.forEach(([elId, key]) => {
+    document.getElementById(elId).addEventListener("input", (e) => {
+      wsState.summary[key] = e.target.value;
+      saveWorksheetsState();
+    });
+  });
+}
+
+function renderExplorationPills() {
+  const holder = document.getElementById("wsSheetPills");
+  clearNode(holder);
+  wsState.explorations.forEach((sheet, idx) => {
+    const label = sheet.subject ? `${idx + 1}. ${sheet.subject}` : `${idx + 1}. Untitled Subject`;
+    holder.appendChild(
+      createEl("button", {
+        type: "button",
+        className: `ws-pill-btn ${idx === wsState.activeExpIndex ? "active" : ""}`,
+        textContent: label,
+        onClick: () => {
+          wsState.activeExpIndex = idx;
+          saveWorksheetsState();
+          renderExplorationView();
+        }
+      })
+    );
+  });
+}
+
+function renderExplorationView() {
+  renderExplorationPills();
+  if (wsState.activeExpIndex >= wsState.explorations.length) {
+    wsState.activeExpIndex = 0;
+  }
+  const sheet = wsState.explorations[wsState.activeExpIndex];
+  const container = document.getElementById("wsActiveExplorationSheet");
+  clearNode(container);
+
+  const subjSelect = createEl("select", {
+    id: "wsExpSubject",
+    onChange: (e) => {
+      sheet.subject = e.target.value;
+      saveWorksheetsState();
+      renderExplorationPills();
+    }
+  }, [
+    createEl("option", { value: "", textContent: "-- Choose or Type Subject --" }),
+    ...SUBJECTS.map(s => createEl("option", {
+      value: s.name,
+      ...(sheet.subject === s.name ? { selected: "selected" } : {}),
+      textContent: s.name
+    }))
+  ]);
+
+  const levelChoices = ["Higher", "Ordinary", "Not sure yet"].map(lvl => {
+    const box = createEl("input", {
+      type: "checkbox",
+      ...(sheet.level === lvl ? { checked: "checked" } : {}),
+      onChange: (e) => {
+        sheet.level = e.target.checked ? lvl : "";
+        saveWorksheetsState();
+        renderExplorationView();
+      }
+    });
+    return createEl("label", { className: "ws-check-inline" }, [box, ` ${lvl}`]);
+  });
+
+  const assessBoxes = [
+    ["assessWritten", "Written exam"],
+    ["assessCoursework", "Coursework or project"],
+    ["assessPractical", "Practical"],
+    ["assessOral", "Oral or aural"]
+  ].map(([prop, lbl]) => {
+    const box = createEl("input", {
+      type: "checkbox",
+      ...(sheet[prop] ? { checked: "checked" } : {}),
+      onChange: (e) => {
+        sheet[prop] = e.target.checked;
+        saveWorksheetsState();
+      }
+    });
+    return createEl("label", { className: "ws-check-inline", style: "margin-bottom:0.35rem;" }, [box, ` ${lbl}`]);
+  });
+
+  const courseTableRows = (sheet.courseLinks || []).map((row, rIdx) =>
+    createEl("tr", {}, [
+      createEl("td", {}, [
+        createEl("input", {
+          type: "text",
+          style: "width:100%; padding:0.4rem; border:1px solid #bdcad1; border-radius:5px;",
+          value: row.course || "",
+          placeholder: "Course or career",
+          onInput: (e) => {
+            sheet.courseLinks[rIdx].course = e.target.value;
+            saveWorksheetsState();
+          }
+        })
+      ]),
+      createEl("td", {}, [
+        createEl("input", {
+          type: "text",
+          style: "width:100%; padding:0.4rem; border:1px solid #bdcad1; border-radius:5px;",
+          value: row.college || "",
+          placeholder: "College or route",
+          onInput: (e) => {
+            sheet.courseLinks[rIdx].college = e.target.value;
+            saveWorksheetsState();
+          }
+        })
+      ]),
+      createEl("td", {}, [
+        createEl("input", {
+          type: "text",
+          style: "width:100%; padding:0.4rem; border:1px solid #bdcad1; border-radius:5px;",
+          value: row.needs || "",
+          placeholder: "What it needs from this subject",
+          onInput: (e) => {
+            sheet.courseLinks[rIdx].needs = e.target.value;
+            saveWorksheetsState();
+          }
+        })
+      ])
+    ])
+  );
+
+  const sixRows = WS_SIX_QUESTIONS.map(q => {
+    const currentVal = sheet.sixChecks?.[q.key] || "";
+    const makeOpt = (optVal) => {
+      const box = createEl("input", {
+        type: "checkbox",
+        ...(currentVal === optVal ? { checked: "checked" } : {}),
+        onChange: (e) => {
+          sheet.sixChecks[q.key] = e.target.checked ? optVal : "";
+          saveWorksheetsState();
+          renderExplorationView();
+        }
+      });
+      return createEl("td", { style: "text-align:center;" }, [box]);
+    };
+    return createEl("tr", {}, [
+      createEl("td", { textContent: q.label }),
+      makeOpt("YES"),
+      makeOpt("PARTLY"),
+      makeOpt("NO")
+    ]);
+  });
+
+  const removeBtn = wsState.explorations.length > 1
+    ? createEl("button", {
+        type: "button",
+        className: "btn btn-outline no-print",
+        style: "padding:0.35rem 0.7rem; font-size:0.8rem; color:var(--belvedere-crimson-dark); border-color:#f3c2c7;",
+        textContent: "Remove Sheet",
+        onClick: () => {
+          wsState.explorations.splice(wsState.activeExpIndex, 1);
+          if (wsState.activeExpIndex >= wsState.explorations.length) {
+            wsState.activeExpIndex = wsState.explorations.length - 1;
+          }
+          saveWorksheetsState();
+          renderExplorationView();
+        }
+      })
+    : null;
+
+  container.appendChild(
+    createEl("div", { className: "ws-sheet" }, [
+      createEl("div", { className: "ws-banner" }, [
+        createEl("div", {}, [
+          createEl("div", { className: "ws-kicker", textContent: `TY Guidance • Subject Choice Session 2 • Sheet ${wsState.activeExpIndex + 1} of ${wsState.explorations.length}` }),
+          createEl("div", { className: "ws-title", textContent: "Subject Choice Exploration Worksheet" }),
+          createEl("p", { style: "font-size:0.88rem; color:var(--belvedere-muted);", textContent: "Complete one sheet for each subject you are thinking of choosing" })
+        ]),
+        removeBtn
+      ]),
+
+      createEl("div", { className: "form-two-col", style: "margin-bottom:1rem;" }, [
+        createEl("div", { className: "ws-field" }, [
+          createEl("label", { for: "wsExpSubject", textContent: "Subject" }),
+          subjSelect
+        ]),
+        createEl("div", { className: "ws-field" }, [
+          createEl("label", { textContent: "Level I plan to take" }),
+          createEl("div", { style: "padding-top:0.35rem;" }, levelChoices)
+        ])
+      ]),
+
+      createEl("div", { className: "ws-sec-head" }, [
+        createEl("span", { className: "ws-sec-num", textContent: "1" }),
+        createEl("span", { className: "ws-sec-title", textContent: "My Subject Selector results" })
+      ]),
+      createEl("div", { className: "ws-field" }, [
+        createEl("label", { for: "wsSelectorResults", textContent: "What did the Subject Selector suggest, and is this subject in your results? What does that tell you about yourself?" }),
+        createEl("textarea", {
+          id: "wsSelectorResults",
+          value: sheet.selectorResults || "",
+          onInput: (e) => { sheet.selectorResults = e.target.value; saveWorksheetsState(); }
+        })
+      ]),
+
+      createEl("div", { className: "ws-sec-head" }, [
+        createEl("span", { className: "ws-sec-num", textContent: "2" }),
+        createEl("span", { className: "ws-sec-title", textContent: "My research on this subject" })
+      ]),
+      createEl("div", { className: "form-two-col" }, [
+        createEl("div", { className: "ws-field" }, [
+          createEl("label", { for: "wsMainTopics", textContent: "Main topics on the course" }),
+          createEl("textarea", {
+            id: "wsMainTopics",
+            value: sheet.mainTopics || "",
+            onInput: (e) => { sheet.mainTopics = e.target.value; saveWorksheetsState(); }
+          })
+        ]),
+        createEl("div", {}, [
+          createEl("div", { className: "ws-field" }, [
+            createEl("label", { textContent: "How it is assessed and the workload" }),
+            createEl("div", { style: "padding-top:0.2rem;" }, assessBoxes)
+          ]),
+          createEl("div", { className: "ws-field" }, [
+            createEl("label", { for: "wsMarksDeadlines", textContent: "% of marks and coursework deadlines" }),
+            createEl("input", {
+              type: "text",
+              id: "wsMarksDeadlines",
+              value: sheet.marksDeadlines || "",
+              placeholder: "e.g. 60% exam / 40% AAC",
+              onInput: (e) => { sheet.marksDeadlines = e.target.value; saveWorksheetsState(); }
+            })
+          ])
+        ])
+      ]),
+
+      createEl("div", { className: "ws-sec-head" }, [
+        createEl("span", { className: "ws-sec-num", textContent: "3" }),
+        createEl("span", { className: "ws-sec-title", textContent: "Past papers" })
+      ]),
+      createEl("p", { style: "font-size:0.86rem; color:var(--belvedere-muted); margin-bottom:0.5rem;", textContent: "Use the past papers link on mycareerverse.ie. Which years did you look at, and what did you notice about the questions?" }),
+      createEl("div", { className: "form-two-col" }, [
+        createEl("div", { className: "ws-field" }, [
+          createEl("label", { for: "wsYearsReviewed", textContent: "Years reviewed" }),
+          createEl("input", {
+            type: "text",
+            id: "wsYearsReviewed",
+            value: sheet.yearsReviewed || "",
+            placeholder: "e.g. 2023–2025",
+            onInput: (e) => { sheet.yearsReviewed = e.target.value; saveWorksheetsState(); }
+          })
+        ]),
+        createEl("div", { className: "ws-field" }, [
+          createEl("label", { for: "wsWhatNoticed", textContent: "What I noticed" }),
+          createEl("input", {
+            type: "text",
+            id: "wsWhatNoticed",
+            value: sheet.whatNoticed || "",
+            placeholder: "Question style, choice, timing, diagrams...",
+            onInput: (e) => { sheet.whatNoticed = e.target.value; saveWorksheetsState(); }
+          })
+        ])
+      ]),
+
+      createEl("div", { className: "ws-sec-head" }, [
+        createEl("span", { className: "ws-sec-num", textContent: "4" }),
+        createEl("span", { className: "ws-sec-title", textContent: "Courses and careers it links to" })
+      ]),
+      createEl("p", { style: "font-size:0.86rem; color:var(--belvedere-muted); margin-bottom:0.4rem;", textContent: "Use the map on mycareerverse.ie to check what each course needs." }),
+      createEl("div", { style: "overflow-x:auto;" }, [
+        createEl("table", {}, [
+          createEl("thead", {}, [
+            createEl("tr", {}, [
+              createEl("th", { textContent: "Course or career" }),
+              createEl("th", { textContent: "College or route" }),
+              createEl("th", { textContent: "What it needs from this subject" })
+            ])
+          ]),
+          createEl("tbody", {}, courseTableRows)
+        ])
+      ]),
+
+      createEl("div", { className: "ws-sec-head" }, [
+        createEl("span", { className: "ws-sec-num", textContent: "5" }),
+        createEl("span", { className: "ws-sec-title", textContent: "Six questions check" })
+      ]),
+      createEl("div", { style: "overflow-x:auto;" }, [
+        createEl("table", {}, [
+          createEl("thead", {}, [
+            createEl("tr", {}, [
+              createEl("th", { textContent: "Question" }),
+              createEl("th", { style: "width:76px; text-align:center;", textContent: "YES" }),
+              createEl("th", { style: "width:86px; text-align:center;", textContent: "PARTLY" }),
+              createEl("th", { style: "width:76px; text-align:center;", textContent: "NO" })
+            ])
+          ]),
+          createEl("tbody", {}, sixRows)
+        ])
+      ]),
+
+      createEl("div", { className: "ws-sec-head" }, [
+        createEl("span", { className: "ws-sec-num", textContent: "6" }),
+        createEl("span", { className: "ws-sec-title", textContent: "Why I am choosing this subject" })
+      ]),
+      createEl("div", { className: "ws-field" }, [
+        createEl("label", { for: "wsWhyChoosing", textContent: "Write down your evidence: your Junior Cycle result or current grade, what you enjoy about it, and what you do with it outside school." }),
+        createEl("textarea", {
+          id: "wsWhyChoosing",
+          value: sheet.whyChoosing || "",
+          onInput: (e) => { sheet.whyChoosing = e.target.value; saveWorksheetsState(); }
+        })
+      ]),
+
+      createEl("div", { className: "ws-sec-head" }, [
+        createEl("span", { className: "ws-sec-num", textContent: "7" }),
+        createEl("span", { className: "ws-sec-title", textContent: "Who I talked to" })
+      ]),
+      createEl("div", { className: "form-two-col" }, [
+        createEl("div", { className: "ws-field" }, [
+          createEl("label", { for: "wsTalkedTeacher", textContent: "Subject teacher" }),
+          createEl("input", {
+            type: "text",
+            id: "wsTalkedTeacher",
+            value: sheet.talkedTeacher || "",
+            placeholder: "Key takeaway from subject teacher",
+            onInput: (e) => { sheet.talkedTeacher = e.target.value; saveWorksheetsState(); }
+          })
+        ]),
+        createEl("div", { className: "ws-field" }, [
+          createEl("label", { for: "wsTalkedParent", textContent: "Parent or guardian" }),
+          createEl("input", {
+            type: "text",
+            id: "wsTalkedParent",
+            value: sheet.talkedParent || "",
+            placeholder: "Key takeaway from parent/guardian",
+            onInput: (e) => { sheet.talkedParent = e.target.value; saveWorksheetsState(); }
+          })
+        ])
+      ]),
+      createEl("div", { className: "ws-field" }, [
+        createEl("label", { for: "wsTalkedStudent", textContent: "5th or 6th Year student" }),
+        createEl("input", {
+          type: "text",
+          id: "wsTalkedStudent",
+          value: sheet.talkedStudent || "",
+          placeholder: "Key takeaway from 5th/6th Year student",
+          onInput: (e) => { sheet.talkedStudent = e.target.value; saveWorksheetsState(); }
+        })
+      ]),
+
+      createEl("div", { className: "ws-sec-head" }, [
+        createEl("span", { className: "ws-sec-num", textContent: "8" }),
+        createEl("span", { className: "ws-sec-title", textContent: "My commitment to this subject" })
+      ]),
+      createEl("div", { className: "ws-field" }, [
+        createEl("label", { for: "wsWhyWorkHard", textContent: "Why will I work hard at this subject?" }),
+        createEl("input", {
+          type: "text",
+          id: "wsWhyWorkHard",
+          value: sheet.whyWorkHard || "",
+          onInput: (e) => { sheet.whyWorkHard = e.target.value; saveWorksheetsState(); }
+        })
+      ]),
+      createEl("div", { className: "ws-field" }, [
+        createEl("label", { for: "wsTargetGoal", textContent: "What am I trying to achieve? (target grade and goal)" }),
+        createEl("input", {
+          type: "text",
+          id: "wsTargetGoal",
+          value: sheet.targetGoal || "",
+          onInput: (e) => { sheet.targetGoal = e.target.value; saveWorksheetsState(); }
+        })
+      ]),
+      createEl("div", { className: "ws-field" }, [
+        createEl("label", { for: "wsFutureHelp", textContent: "How will it help me in the future?" }),
+        createEl("input", {
+          type: "text",
+          id: "wsFutureHelp",
+          value: sheet.futureHelp || "",
+          onInput: (e) => { sheet.futureHelp = e.target.value; saveWorksheetsState(); }
+        })
+      ]),
+
+      createEl("div", { className: "ws-counsellor-box" }, [
+        createEl("div", { className: "ws-counsellor-lbl", textContent: "GUIDANCE COUNSELLOR NOTES" }),
+        createEl("textarea", {
+          style: "background:#fff;",
+          value: sheet.counsellorNotes || "",
+          placeholder: "Notes from guidance meeting...",
+          onInput: (e) => { sheet.counsellorNotes = e.target.value; saveWorksheetsState(); }
+        })
+      ]),
+
+      createEl("div", { className: "ws-sig-grid" }, [
+        createEl("div", { className: "ws-field" }, [
+          createEl("label", { for: "wsStudentSigDate", textContent: "Student signature and date" }),
+          createEl("input", {
+            type: "text",
+            id: "wsStudentSigDate",
+            value: sheet.studentSigDate || "",
+            placeholder: "Signature • DD/MM/YYYY",
+            onInput: (e) => { sheet.studentSigDate = e.target.value; saveWorksheetsState(); }
+          })
+        ]),
+        createEl("div", { className: "ws-field" }, [
+          createEl("label", { for: "wsCounsellorSig", textContent: "Guidance counsellor signature" }),
+          createEl("input", {
+            type: "text",
+            id: "wsCounsellorSig",
+            value: sheet.counsellorSig || "",
+            placeholder: "Counsellor signature",
+            onInput: (e) => { sheet.counsellorSig = e.target.value; saveWorksheetsState(); }
+          })
+        ])
+      ]),
+
+      createEl("div", { style: "display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-top:1rem; font-size:0.8rem; color:var(--belvedere-muted);" }, [
+        createEl("span", { textContent: "Belvedere College SJ • Guidance Department" }),
+        createEl("span", { textContent: "TY Guidance Subject Choice Session 2" })
+      ])
+    ])
+  );
+}
+
+document.getElementById("wsTabSummaryBtn").addEventListener("click", () => setWorksheetSubTab("summary"));
+document.getElementById("wsTabExplorationBtn").addEventListener("click", () => setWorksheetSubTab("exploration"));
+
+document.getElementById("addExplorationSheetBtn").addEventListener("click", () => {
+  wsState.explorations.push(createDefaultExplorationSheet(wsState.explorations.length, ""));
+  wsState.activeExpIndex = wsState.explorations.length - 1;
+  saveWorksheetsState();
+  renderExplorationView();
+});
+
+document.getElementById("exportWorksheetsCsvBtn").addEventListener("click", () => {
+  const s = wsState.summary;
+  const headers = [
+    "Student Name", "Class", "Guidance Counsellor", "Priority 1–7",
+    "Backup Choices", "Essential Requirements", "Concerns", "Counsellor Questions",
+    "Exploration Subjects", "Target Grades & Goals"
+  ];
+  const prioStr = s.priority
+    .map((p, i) => p.subject ? `${i + 1}. ${p.subject} (${p.level || "-"})` : "")
+    .filter(Boolean).join(" | ");
+  const essStr = WS_ESSENTIAL_ITEMS.filter(i => s.essentials[i.id]).map(i => i.label).join("; ");
+  const expSubjs = wsState.explorations.map(e => e.subject || "Untitled").join(" | ");
+  const expGoals = wsState.explorations.map(e => `${e.subject || "Sheet"}: ${e.targetGoal || ""}`).join(" | ");
+
+  triggerCsvDownload(
+    `TY_Guidance_Worksheets_${(s.name || "Student").replace(/\s+/g, "_")}.csv`,
+    headers,
+    [[s.name, s.studentClass, s.counsellor, prioStr, s.backupChoices, essStr, s.concerns, s.counsellorQuestions, expSubjs, expGoals]]
+  );
+});
+
+document.getElementById("printWorksheetsBtn").addEventListener("click", () => window.print());
+
+document.getElementById("clearWorksheetsBtn").addEventListener("click", () => {
+  if (!confirm("Reset all TY Guidance Summary and Exploration worksheet entries?")) return;
+  wsState = createDefaultWorksheetsState();
+  saveWorksheetsState();
+  renderSummarySheet();
+  renderExplorationView();
+  setWorksheetSubTab("summary");
+});
+
+/* --- CAO CALCULATOR --- */
+function initCao() {
+  const defaultLabels = ["Mathematics", "English", "Irish", "Modern Language", "Option 1", "Option 2", "Option 3"];
+  const caoRows = document.getElementById("caoRows");
+  clearNode(caoRows);
+
+  defaultLabels.forEach((subj, idx) => {
+    const selectEl = createEl("select", { id: `cao_grade_${idx}`, onChange: calculateCao }, [
+      createEl("option", { value: "", textContent: "-- Grade --" }),
+      ...Object.keys(POINTS_SCALE).map(g =>
+        createEl("option", { value: g, textContent: `${g} (${POINTS_SCALE[g]} pts)` })
+      )
+    ]);
+
+    caoRows.appendChild(
+      createEl("div", { className: "cao-row" }, [
+        createEl("span", {
+          style: "font-weight:600; font-size:0.9rem;",
+          textContent: `${subj}${idx === 0 ? " (+25 if H6+)" : ""}`
+        }),
+        selectEl,
+        createEl("span", {
+          id: `cao_pts_${idx}`,
+          style: "font-weight:700; text-align:right; color: var(--belvedere-slate);",
+          textContent: "0 pts"
+        })
+      ])
+    );
+  });
+}
+
+function calculateCao() {
+  const entries = [];
+  const mathGrade = document.getElementById("cao_grade_0").value;
+  const mathEligibleBonus = ["H1", "H2", "H3", "H4", "H5", "H6"].includes(mathGrade);
+
+  for (let i = 0; i < 7; i++) {
+    const g = document.getElementById(`cao_grade_${i}`).value;
+    let pts = g ? POINTS_SCALE[g] : 0;
+    if (i === 0 && mathEligibleBonus) pts += 25;
+    document.getElementById(`cao_pts_${i}`).textContent = `${pts} pts`;
+    entries.push({ idx: i, pts, isMath: i === 0 });
+  }
+
+  entries.sort((a, b) => b.pts - a.pts);
+  const top6 = entries.slice(0, 6);
+  const total = top6.reduce((sum, item) => sum + item.pts, 0);
+  const mathInTop6 = top6.some(item => item.isMath && mathEligibleBonus);
+
+  document.getElementById("caoTotal").textContent = total;
+  document.getElementById("caoBonusNote").textContent = mathInTop6
+    ? "Includes +25 Higher Level Maths bonus points in your Top 6!"
+    : mathEligibleBonus
+      ? "HL Maths (+25) is currently outside your Top 6 subjects."
+      : "Best 6 subjects counted (H6+ in HL Maths adds +25 bonus points).";
+}
+
+
+/* --- INIT --- */
+renderSubjects();
+renderPreferenceSelectors();
+bindSummaryInputs();
+renderSummarySheet();
+renderExplorationView();
+setWorksheetSubTab(wsState.activeSubTab);
+initCao();
+</script>
+</body>
+</html>
