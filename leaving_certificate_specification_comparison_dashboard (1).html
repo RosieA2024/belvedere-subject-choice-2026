@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Leaving Certificate Specification Comparison Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    /* Smooth modal entrance */
+    @keyframes modalFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .modal-panel {
+      animation: modalFadeIn 0.18s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#f3f5f8] text-[#0f172a]">
+  <!-- Main Dashboard Wrapper -->
+  <main class="mx-auto w-full max-w-[1440px] px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+    <!-- 2-Column Grid on Desktop (1-column below 900px) -->
+    <section
+      id="subject-grid"
+      aria-label="Leaving Certificate Subject Specification Comparison"
+      class="grid grid-cols-1 gap-6 min-[900px]:grid-cols-2"
+    >
+      <!-- Subject cards and option selector rendered dynamically from structured handbook data -->
+    </section>
+  </main>
+
+  <!-- Full Details Modal Dialog -->
+  <div
+    id="detail-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-subject-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-3 backdrop-blur-[2px] sm:p-5"
+  >
+    <div
+      id="modal-card"
+      class="modal-panel relative max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-[12px] border border-[#e5e7eb] bg-white p-5 shadow-2xl sm:p-7"
+    >
+      <!-- Modal Header -->
+      <div class="flex items-start justify-between gap-4 border-b border-slate-200/80 pb-4">
+        <div class="min-w-0">
+          <div id="modal-tag-row" class="mb-1 flex flex-wrap items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.04em]"></div>
+          <h2 id="modal-subject-title" class="text-xl font-bold tracking-tight text-[#0f172a] sm:text-2xl"></h2>
+        </div>
+        <button
+          id="close-modal-btn"
+          type="button"
+          aria-label="Close details modal"
+          class="shrink-0 cursor-pointer rounded-[8px] border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 hover:text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-slate-400 sm:text-sm"
+        >
+          Close &#10005;
+        </button>
+      </div>
+
+      <!-- Modal Dynamic Content -->
+      <div id="modal-body" class="mt-5 space-y-6 text-sm text-slate-700"></div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Complete dataset grounded in the Senior Cycle 2027-2029 handbook
+     * for Accounting, Agricultural Science, History, and Music.
+     */
+    const LC_SUBJECT_DATA = [
+      {
+        id: 'accounting',
+        categoryLabel: 'BUSINESS & FINANCE',
+        statusLabel: 'NEW SPEC (SEPT 2027)',
+        subjectTitle: 'Accounting (LC)',
+        accent: {
+          tagText: 'text-[#e11d48]',
+          newBox: 'bg-[#fff1f2] border-[#fecdd3]',
+          newTitle: 'text-[#9f1239]',
+          newMetric: 'text-[#881337]',
+          newSub: 'text-[#be123c]',
+          badgeStyle: 'bg-[#ffe4e6] text-[#9f1239] border-[#fecdd3]',
+        },
+        previous: {
+          label: 'Previous Syllabus',
+          metric: '100% Written Exam',
+          sub: 'Manual layouts & calculations in June',
+        },
+        current: {
+          label: 'New 2027 Specification',
+          metric: '60% Written + 40% AAC',
+          sub: 'Supervised 3-hr digital spreadsheet task',
+        },
+        shiftsHeading: 'KEY CURRICULUM SHIFTS:',
+        shifts: [
+          {
+            bold: 'Applied Accounting AAC (40%):',
+            text: 'Not a take-home project—students complete a 3-hour uninterrupted, supervised digital assessment in 6th Year using spreadsheets based on an SEC brief issued in Term 2.',
+          },
+          {
+            bold: 'Digital Skills Embedded:',
+            text: 'Spreadsheets are used throughout all 4 strands to prepare, analyse and visualise financial data.',
+          },
+          {
+            bold: 'Interpretation Over Rote Layouts:',
+            text: 'Focuses on evaluating financial health, ethics, sustainability reporting, and making justified business recommendations.',
+          },
+          {
+            bold: '4 Connected Strands:',
+            text: 'Fundamentals, Sole Trader Statements, Limited Company Statements, and Informed Decision-Making (Costing & Budgets).',
+          },
+        ],
+        details: {
+          overview:
+            'A practical subject about understanding financial information and using it to make decisions, connecting accounting procedures with personal financial literacy, digitalisation, ethics and sustainability (no Junior Cycle or TY Accounting required).',
+          assessment: [
+            { component: 'Written Examination (HL or OL)', weight: '60%', detail: 'Set and examined by the State Examinations Commission (SEC)' },
+            { component: 'Applied Accounting AAC', weight: '40%', detail: 'Controlled, supervised 3-hour digital spreadsheet task in 6th Year from an SEC brief issued in Term 2' },
+          ],
+          strands: [
+            {
+              title: 'Strand 1: The Fundamentals of Accounting',
+              body: 'Purpose of accounting and the accountant; business structures and users of accounts; ethics and sustainability; accounting concepts; the accounting cycle; source documents; double-entry bookkeeping; ledgers and trial balances.',
+            },
+            {
+              title: 'Strand 2: Financial Statements of a Sole Trader',
+              body: 'Statement of Profit and Loss and Statement of Financial Position; adjustments and incomplete records; interpreting results and ratios; identifying trends and recommending improvements.',
+            },
+            {
+              title: 'Strand 3: Financial Statements of a Limited Company',
+              body: 'Accounting standards and regulation; directors and auditors; company financial statements and notes; cash flow; share capital, dividends, reserves and corporation tax; ratio analysis; filing and sustainability reporting.',
+            },
+            {
+              title: 'Strand 4: Informed Decision Making',
+              body: 'Cost classification; job, absorption and marginal costing; contribution and break-even analysis; margin of safety; sales, production, purchases and cash budgets; budgeted statements; evaluating alternative decisions.',
+            },
+          ],
+          suitability: [
+            'Enjoy solving problems in a logical, step-by-step way',
+            'Willing to practise regularly and check work carefully',
+            'Interested in how businesses operate and their financial health',
+            'Want confidence with budgets, financial data and spreadsheets',
+          ],
+          careers: [
+            'Chartered & Certified Accountancy, Audit and Taxation',
+            'Corporate Finance, Financial Analysis and Banking',
+            'Management Accounting, Budgeting and Business Advisory',
+            'Sustainability Reporting, Compliance and Financial Operations',
+          ],
+        },
+      },
+      {
+        id: 'agricultural-science',
+        categoryLabel: 'SCIENCES & STEM',
+        statusLabel: 'NEW ASSESSMENT',
+        subjectTitle: 'Agricultural Science (LC)',
+        accent: {
+          tagText: 'text-[#059669]',
+          newBox: 'bg-[#ecfdf5] border-[#a7f3d0]',
+          newTitle: 'text-[#065f46]',
+          newMetric: 'text-[#064e3b]',
+          newSub: 'text-[#047857]',
+          badgeStyle: 'bg-[#d1fae5] text-[#065f46] border-[#a7f3d0]',
+        },
+        previous: {
+          label: 'Previous Assessment',
+          metric: '75% Written + 25% Project',
+          sub: 'Individual Investigative Study (25%)',
+        },
+        current: {
+          label: 'Updated 2027 Weighting',
+          metric: '60% Written + 40% AAC',
+          sub: 'Ag Science in Practice Investigation',
+        },
+        shiftsHeading: 'KEY CURRICULUM SHIFTS:',
+        shifts: [
+          {
+            bold: '40% Practical Investigation:',
+            text: 'Increases the practical scientific investigation weighting from 25% to 40%, aligned with Biology, Chemistry, and Physics.',
+          },
+          {
+            bold: 'Common Brief Assessment:',
+            text: 'Students complete an Agricultural Science in Practice Investigation based on a common SEC brief alongside a Higher/Ordinary written exam (60%).',
+          },
+          {
+            bold: '4 Core Strands & SPAs:',
+            text: 'Scientific Method & Farm Safety, Soils, Crops (including Irish grasslands & catch/energy crops at HL), and Animals, supported by 19 core + 3 HL Specified Practical Activities.',
+          },
+        ],
+        details: {
+          overview:
+            'Scientific study of modern agriculture and sustainable use of land, plants, and animals across soil science, ecology, physiology, genetics, microbiology, and agri-food sustainability.',
+          assessment: [
+            { component: 'Agricultural Science in Practice Investigation', weight: '40%', detail: 'Common SEC brief practical investigation' },
+            { component: 'Written Examination (Higher / Ordinary)', weight: '60%', detail: 'Assesses strands and Specified Practical Activities' },
+          ],
+          strands: [
+            {
+              title: 'Strand 1: Scientific Method and Farm Safety',
+              body: 'Scientific investigation methodology, experimental design, sustainable resource use, and farm health and safety.',
+            },
+            {
+              title: 'Strand 2: Soils',
+              body: 'Soil formation and management alongside physical, chemical, and biological properties of soils.',
+            },
+            {
+              title: 'Strand 3: Crops',
+              body: 'Plant classification, identification and physiology, plant genetics, and crop production including Irish grasslands and a food/forage crop (e.g. potatoes or barley), plus a catch or energy crop at Higher Level.',
+            },
+            {
+              title: 'Strand 4: Animals',
+              body: 'Animal nutrition, applied genetics, digestion and reproduction, dairy production (including milk production and composition), beef, sheep and pig production, and animal health and welfare.',
+            },
+          ],
+          suitability: [
+            'Interested in science, ecology, sustainability and how food is produced',
+            'Enjoy laboratory and practical experimental investigations',
+            'Curious about environmental policy, innovation and agri-business',
+          ],
+          careers: [
+            'Primary Food Production, Farming & Enterprise Management',
+            'Agricultural & Environmental Science, Research and Consultancy',
+            'Horticulture, Land & Property Management, Education',
+            'Agri-Food Processing, Marketing & Communications',
+          ],
+        },
+      },
+      {
+        id: 'history',
+        categoryLabel: 'HUMANITIES',
+        statusLabel: 'NEW SPEC (SEPT 2027)',
+        subjectTitle: 'History (LC)',
+        accent: {
+          tagText: 'text-[#d97706]',
+          newBox: 'bg-[#fffbeb] border-[#fde68a]',
+          newTitle: 'text-[#92400e]',
+          newMetric: 'text-[#78350f]',
+          newSub: 'text-[#b45309]',
+          badgeStyle: 'bg-[#fef3c7] text-[#92400e] border-[#fde68a]',
+        },
+        previous: {
+          label: 'Previous Syllabus',
+          metric: '80% Written + 20% RSR',
+          sub: '4 modules (1815–1993) + 20% essay',
+        },
+        current: {
+          label: 'New Sept 2027 Spec',
+          metric: '60% Written + 40% RSR',
+          sub: 'Doubled Research Study Report (40%)',
+        },
+        shiftsHeading: 'KEY CURRICULUM SHIFTS:',
+        shifts: [
+          {
+            bold: 'Research Study Report Doubled (40%):',
+            text: 'Rises from 20% to 40% at HL and OL; students investigate a topic in response to an SEC brief and submit it during 6th Year.',
+          },
+          {
+            bold: '4 Interconnected Strands:',
+            text: 'Historical Inquiry, Source Investigations, Ireland (1879–2009), and The World (1917–2009), introducing in Sept 2027 for first exams in June 2029.',
+          },
+          {
+            bold: 'Evidence & Critical Evaluation:',
+            text: 'Greater focus on primary/secondary source evaluation, bias, multiple perspectives, and evidence-based arguments.',
+          },
+        ],
+        details: {
+          overview:
+            'Explores people, societies and past events shaping the modern world through historical inquiry, critical source evaluation, Irish history (1879–2009) and world history (1917–2009).',
+          assessment: [
+            { component: 'Written Examination (Higher & Ordinary)', weight: '60%', detail: 'Historical knowledge, source interpretation and structured arguments' },
+            { component: 'Research Study Report (AAC, HL & OL)', weight: '40%', detail: 'Individual investigation on an SEC brief submitted in 6th Year' },
+          ],
+          strands: [
+            {
+              title: 'Strand 1: Historical Inquiry',
+              body: 'Formulating research questions, locating evidence, evaluating primary and secondary sources, recognising bias, and communicating findings.',
+            },
+            {
+              title: 'Strand 2: Source Investigations',
+              body: 'Analysing photographs, political cartoons, newspapers, speeches, official documents and personal accounts.',
+            },
+            {
+              title: 'Strand 3: Ireland, 1879–2009',
+              body: 'Nationalism and unionism, independence struggle, Partition and Northern Ireland, state development, social/cultural change, The Troubles and peace process up to 2009.',
+            },
+            {
+              title: 'Strand 4: The World, 1917–2009',
+              body: 'Ideologies and revolutions, dictatorships and democracy, WWII, the Holocaust, Cold War, decolonisation and global developments up to 2009.',
+            },
+          ],
+          suitability: [
+            'Curious about past events, current affairs, politics and society',
+            'Enjoy weighing evidence, spotting bias and forming logical arguments',
+            'Like independent research and extended project work',
+          ],
+          careers: [
+            'Law, Politics, Public Policy and Civil Service',
+            'Journalism, Media, Publishing, Film and Television',
+            'International Relations, Diplomacy, Business and Management',
+            'Education, Academia, Archaeology, Museums, Heritage and Archives',
+          ],
+        },
+      },
+      {
+        id: 'music',
+        categoryLabel: 'CREATIVE & PRACTICAL',
+        statusLabel: 'NEW SPEC (SEPT 2027)',
+        subjectTitle: 'Music (LC)',
+        accent: {
+          tagText: 'text-[#7c3aed]',
+          newBox: 'bg-[#f5f3ff] border-[#ddd6fe]',
+          newTitle: 'text-[#5b21b6]',
+          newMetric: 'text-[#4c1d95]',
+          newSub: 'text-[#6d28d9]',
+          badgeStyle: 'bg-[#ede9fe] text-[#5b21b6] border-[#ddd6fe]',
+        },
+        previous: {
+          label: 'Previous Syllabus',
+          metric: '25% Listen / 25% Comp / 25% Perf + 25% Elective',
+          sub: '4 Set Works + Separate Composing Paper',
+        },
+        current: {
+          label: 'New Specification',
+          metric: '50% Performance + 50% Written',
+          sub: 'Includes original composition & 8 set works',
+        },
+        shiftsHeading: 'KEY CURRICULUM SHIFTS & PRESCRIBED WORKS:',
+        shifts: [
+          {
+            bold: 'Balanced 50% / 50% Assessment:',
+            text: '50% Music Performance (including an original composition on instrument/voice, solo or group, plus an unprepared musical test) and 50% Written Examination.',
+          },
+          {
+            bold: '2 Interconnected Strands:',
+            text: 'Exploring and Expressing Musical Ideas (composing, improvising, performing, Irish traditional music, music technology, copyright/industry) and Music in Context: Past and Present.',
+          },
+          {
+            bold: '8 Prescribed Musical Works:',
+            text: 'Purcell (Dido & Aeneas excerpts), J.S. Bach (Violin Concerto in A minor, BWV 1041 – Mvt I), Schubert (Erlkönig, Op. 1), Dvořák (Symphony No. 9 – Mvt IV), Bernstein (Tonight Quintet), John Williams (E.T. Flying Theme), Linda Buckley (Exploding Stars), and Beoga (Exploding Bow).',
+          },
+        ],
+        details: {
+          overview:
+            'Creative and practical course combining composing, performing and listening/appraising across historical styles, media and Irish traditional music (Junior Cycle Music helpful but not mandatory).',
+          assessment: [
+            { component: 'Music Performance', weight: '50%', detail: 'Pieces including an original composition (solo or group) plus an unprepared musical test' },
+            { component: 'Written Examination', weight: '50%', detail: 'Listening, musical analysis, context and creative musical knowledge across both strands' },
+          ],
+          strands: [
+            {
+              title: 'Strand 1: Exploring and Expressing Musical Ideas',
+              body: 'Composing melodies/pieces, experimenting with rhythm, melody, harmony and structure, solo/group performance, improvisation, Irish traditional music and dance rhythms, music technology, and copyright/industry.',
+            },
+            {
+              title: 'Strand 2: Music in Context: Past and Present',
+              body: 'Listening and analysis across historical periods, styles and cultures, film/TV/musical theatre/media music, musical terminology, and Irish traditional music influences.',
+            },
+            {
+              title: 'Prescribed Works (8 Works)',
+              body: '1. Dido and Aeneas (Thy Hand, Belinda; When I Am Laid in Earth; With Drooping Wings) – Henry Purcell (Baroque Opera) • 2. Violin Concerto in A minor, BWV 1041 – Mvt I – J.S. Bach (Baroque) • 3. Erlkönig (Op. 1) – Franz Schubert (Romantic Lied) • 4. Symphony No. 9 in E minor ("From the New World") – Mvt IV – Antonín Dvořák (Late Romantic) • 5. Tonight Quintet (West Side Story – Broadway Version) – Leonard Bernstein (Musical Theatre) • 6. E.T. Flying Theme – John Williams (Film Music) • 7. Exploding Stars – Linda Buckley (Contemporary Irish) • 8. Exploding Bow – Beoga (Contemporary Irish Traditional).',
+            },
+          ],
+          suitability: [
+            'Enjoy singing, playing an instrument, composing or exploring diverse music',
+            'Want a balance of practical performance/creation and written analysis',
+            'Willing to participate actively in practical music-making (solo or group)',
+          ],
+          careers: [
+            'Performance, Composition & Songwriting, Music Education',
+            'Music Production, Sound Engineering, Film/TV/Gaming & Musical Theatre',
+            'Music Business, Media, Arts Events, Music Therapy & Community Facilitation',
+          ],
+        },
+      },
+    ];
+
+    /**
+     * Interactive student option-selection state:
+     * - irishExempt: false => Top 3 choices + 1 reserve (4 total)
+     * - irishExempt: true  => Top 3 choices + 2 reserves (5 total)
+     */
+    const studentOptionState = {
+      irishExempt: false,
+      choices: ['accounting', 'agricultural-science', 'history'],
+      reserves: ['music'],
+    };
+
+    /**
+     * Returns the reserve capacity for the current Irish exemption setting.
+     * @returns {number}
+     */
+    function getReserveLimit() {
+      return studentOptionState.irishExempt ? 2 : 1;
+    }
+
+    /**
+     * Normalizes active choices and reserves whenever Irish exemption changes.
+     */
+    function reconcileOptionAllocations() {
+      const reserveLimit = getReserveLimit();
+
+      studentOptionState.choices = Array.from(new Set(studentOptionState.choices)).slice(0, 3);
+
+      studentOptionState.reserves = Array.from(new Set(studentOptionState.reserves)).filter(
+        (id) => !studentOptionState.choices.includes(id)
+      );
+
+      if (studentOptionState.reserves.length > reserveLimit) {
+        studentOptionState.reserves = studentOptionState.reserves.slice(0, reserveLimit);
+      }
+
+      if (studentOptionState.reserves.length < reserveLimit) {
+        const usedIds = new Set([...studentOptionState.choices, ...studentOptionState.reserves]);
+        for (const subj of LC_SUBJECT_DATA) {
+          if (studentOptionState.reserves.length >= reserveLimit) break;
+          if (!usedIds.has(subj.id)) {
+            studentOptionState.reserves.push(subj.id);
+            usedIds.add(subj.id);
+          }
+        }
+      }
+    }
+
+    /**
+     * Finds a subject record by ID.
+     * @param {string} subjectId
+     * @returns {Object|undefined}
+     */
+    function getSubjectById(subjectId) {
+      return LC_SUBJECT_DATA.find((item) => item.id === subjectId);
+    }
+
+    /**
+     * Assigns a subject to a specific Top 3 choice slot (0..2) or Reserve slot (0..reserveLimit-1).
+     * @param {string} subjectId
+     * @param {'choice'|'reserve'|'none'} slotType
+     * @param {number} slotIndex
+     */
+    function assignSubjectSlot(subjectId, slotType, slotIndex = 0) {
+      if (!getSubjectById(subjectId)) return;
+      const reserveLimit = getReserveLimit();
+
+      studentOptionState.choices = studentOptionState.choices.filter((id) => id !== subjectId);
+      studentOptionState.reserves = studentOptionState.reserves.filter((id) => id !== subjectId);
+
+      if (slotType === 'choice') {
+        const clampedIndex = Math.max(0, Math.min(2, slotIndex));
+        const displaced = studentOptionState.choices[clampedIndex];
+        studentOptionState.choices[clampedIndex] = subjectId;
+        studentOptionState.choices = studentOptionState.choices.filter(Boolean).slice(0, 3);
+
+        if (
+          displaced &&
+          displaced !== subjectId &&
+          !studentOptionState.choices.includes(displaced) &&
+          !studentOptionState.reserves.includes(displaced) &&
+          studentOptionState.reserves.length < reserveLimit
+        ) {
+          studentOptionState.reserves.push(displaced);
+        }
+      } else if (slotType === 'reserve') {
+        const clampedIndex = Math.max(0, Math.min(reserveLimit - 1, slotIndex));
+        studentOptionState.reserves[clampedIndex] = subjectId;
+        studentOptionState.reserves = studentOptionState.reserves.filter(Boolean).slice(0, reserveLimit);
+      }
+
+      reconcileOptionAllocations();
+    }
+
+    /**
+     * Escapes HTML special characters to prevent XSS when inserting strings into templates.
+     * @param {unknown} value
+     * @returns {string}
+     */
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /**
+     * Renders the interactive Top 3 + Reserve(s) card placed at index 7 (7th slot in grid).
+     * @returns {string}
+     */
+    function renderOptionBuilderIndex7Card() {
+      reconcileOptionAllocations();
+      const reserveLimit = getReserveLimit();
+      const totalSlots = 3 + reserveLimit;
+      const allIds = LC_SUBJECT_DATA.map((s) => s.id);
+
+      const choiceSelectsHtml = [0, 1, 2]
+        .map((slotIdx) => {
+          const currentVal = studentOptionState.choices[slotIdx] || '';
+          const optionsHtml = allIds
+            .map((id) => {
+              const subj = getSubjectById(id);
+              const isSelected = id === currentVal;
+              return `<option value="${escapeHtml(id)}" ${isSelected ? 'selected' : ''}>${escapeHtml(subj ? subj.subjectTitle : id)}</option>`;
+            })
+            .join('');
+
+          return `
+            <div class="rounded-[10px] border border-slate-200 bg-[#f8fafc] p-3">
+              <label for="index7-choice-${slotIdx}" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                Choice ${slotIdx + 1}
+              </label>
+              <select
+                id="index7-choice-${slotIdx}"
+                data-index7-choice="${slotIdx}"
+                class="mt-1.5 w-full rounded-[8px] border border-slate-300 bg-white px-2.5 py-2 text-xs font-semibold text-[#0f172a] focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+              >
+                ${optionsHtml}
+              </select>
+            </div>
+          `;
+        })
+        .join('');
+
+      const reserveSelectsHtml = Array.from({ length: reserveLimit }, (_, slotIdx) => {
+        const currentVal = studentOptionState.reserves[slotIdx] || '';
+        const optionsHtml = allIds
+          .map((id) => {
+            const subj = getSubjectById(id);
+            const isSelected = id === currentVal;
+            return `<option value="${escapeHtml(id)}" ${isSelected ? 'selected' : ''}>${escapeHtml(subj ? subj.subjectTitle : id)}</option>`;
+          })
+          .join('');
+
+        return `
+          <div class="rounded-[10px] border border-indigo-200 bg-[#f5f3ff] p-3">
+            <label for="index7-reserve-${slotIdx}" class="block text-[11px] font-bold uppercase tracking-wider text-[#5b21b6]">
+              Reserve ${slotIdx + 1}
+            </label>
+            <select
+              id="index7-reserve-${slotIdx}"
+              data-index7-reserve="${slotIdx}"
+              class="mt-1.5 w-full rounded-[8px] border border-indigo-300 bg-white px-2.5 py-2 text-xs font-semibold text-[#4c1d95] focus:border-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+            >
+              ${optionsHtml}
+            </select>
+          </div>
+        `;
+      }).join('');
+
+      const summaryPillsHtml = [
+        ...studentOptionState.choices.map((id, idx) => {
+          const subj = getSubjectById(id);
+          return `
+            <span class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-white px-2 py-1 text-[11px] font-semibold text-[#0f172a]">
+              <span class="text-slate-500">C${idx + 1}:</span>
+              <span>${escapeHtml(subj ? subj.subjectTitle : id)}</span>
+            </span>
+          `;
+        }),
+        ...studentOptionState.reserves.map((id, idx) => {
+          const subj = getSubjectById(id);
+          return `
+            <span class="inline-flex items-center gap-1 rounded-md border border-indigo-200 bg-[#ede9fe] px-2 py-1 text-[11px] font-semibold text-[#5b21b6]">
+              <span>R${idx + 1}:</span>
+              <span>${escapeHtml(subj ? subj.subjectTitle : id)}</span>
+            </span>
+          `;
+        }),
+      ].join('');
+
+      return `
+        <article
+          id="option-builder-index-7"
+          data-grid-index="7"
+          class="flex flex-col justify-between rounded-[12px] border border-[#e5e7eb] bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] sm:p-6"
+        >
+          <div>
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-[11px] font-bold uppercase tracking-[0.04em] text-[#4f46e5]">
+                  OPTION ALLOCATION &bull; INDEX 7 (${studentOptionState.irishExempt ? '3 CHOICES + 2 RESERVES' : '3 CHOICES + 1 RESERVE'})
+                </div>
+                <h2 class="mt-1 text-xl font-bold tracking-tight text-[#0f172a] sm:text-2xl">
+                  Top 3 Choices &amp; Reserve${reserveLimit > 1 ? 's' : ''}
+                </h2>
+              </div>
+
+              <button
+                id="index7-irish-exempt-toggle"
+                type="button"
+                role="switch"
+                aria-checked="${studentOptionState.irishExempt ? 'true' : 'false'}"
+                class="inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-[8px] border px-3 py-2 text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-slate-900 ${
+                  studentOptionState.irishExempt
+                    ? 'border-slate-900 bg-slate-900 text-white'
+                    : 'border-slate-300 bg-white text-[#0f172a] hover:bg-slate-50'
+                }"
+              >
+                <span>Exempt from Irish</span>
+                <span class="inline-flex h-4 w-7 items-center rounded-full p-0.5 transition ${
+                  studentOptionState.irishExempt ? 'justify-end bg-emerald-400' : 'justify-start bg-slate-300'
+                }">
+                  <span class="h-3 w-3 rounded-full bg-white shadow-sm"></span>
+                </span>
+              </button>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div class="rounded-[10px] border border-slate-200 bg-[#f8fafc] p-3.5">
+                <div class="text-xs font-medium text-slate-500">Standard Rule</div>
+                <div class="mt-1 text-sm font-bold text-[#0f172a] sm:text-[15px]">3 Choices + 1 Reserve</div>
+                <div class="mt-0.5 text-xs text-slate-600">4 total option slots when taking Irish</div>
+              </div>
+
+              <div class="rounded-[10px] border border-indigo-200 bg-[#eef2ff] p-3.5">
+                <div class="text-xs font-semibold text-[#3730a3]">Irish Exemption Rule</div>
+                <div class="mt-1 text-sm font-bold text-[#312e81] sm:text-[15px]">3 Choices + 2 Reserves</div>
+                <div class="mt-0.5 text-xs text-[#4338ca]">Extra reserve unlocked when exempt from Irish</div>
+              </div>
+            </div>
+
+            <div class="mt-4 space-y-3">
+              <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                ${choiceSelectsHtml}
+              </div>
+
+              <div class="grid grid-cols-1 gap-2.5 ${reserveLimit > 1 ? 'sm:grid-cols-2' : 'sm:grid-cols-1'}">
+                ${reserveSelectsHtml}
+              </div>
+            </div>
+
+            <div class="mt-4 rounded-[10px] border border-slate-200/80 bg-[#f8fafc] p-3">
+              <div class="mb-2 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span>Selected Line-Up</span>
+                <span>${studentOptionState.choices.length + studentOptionState.reserves.length} / ${totalSlots} Slots</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${summaryPillsHtml}
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    /**
+     * Binds change and toggle handlers for the Index 7 option builder card.
+     */
+    function wireIndex7CardEvents() {
+      const exemptToggle = document.getElementById('index7-irish-exempt-toggle');
+      if (exemptToggle) {
+        exemptToggle.addEventListener('click', () => {
+          studentOptionState.irishExempt = !studentOptionState.irishExempt;
+          reconcileOptionAllocations();
+          renderSubjectCards();
+        });
+      }
+
+      document.querySelectorAll('[data-index7-choice]').forEach((selectEl) => {
+        selectEl.addEventListener('change', () => {
+          const slotIdx = Number(selectEl.getAttribute('data-index7-choice') || '0');
+          assignSubjectSlot(selectEl.value, 'choice', slotIdx);
+          renderSubjectCards();
+        });
+      });
+
+      document.querySelectorAll('[data-index7-reserve]').forEach((selectEl) => {
+        selectEl.addEventListener('change', () => {
+          const slotIdx = Number(selectEl.getAttribute('data-index7-reserve') || '0');
+          assignSubjectSlot(selectEl.value, 'reserve', slotIdx);
+          renderSubjectCards();
+        });
+      });
+    }
+
+    /**
+     * Renders all subject specification comparison cards into #subject-grid,
+     * placing the Top 3 + Reserve(s) selector card at index 7 (7th slot).
+     */
+    function renderSubjectCards() {
+      const gridEl = document.getElementById('subject-grid');
+      if (!gridEl) return;
+
+      const subjectCardsHtml = LC_SUBJECT_DATA.map((subject, idx) => {
+        const shiftsHtml = subject.shifts
+          .map(
+            (shift) => `
+              <li class="flex items-start gap-2 text-xs leading-relaxed text-slate-700 sm:text-[13px]">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-900" aria-hidden="true"></span>
+                <span><strong class="font-semibold text-[#0f172a]">${escapeHtml(shift.bold)}</strong> ${escapeHtml(shift.text)}</span>
+              </li>
+            `
+          )
+          .join('');
+
+        return `
+          <article
+            data-subject-id="${escapeHtml(subject.id)}"
+            data-grid-index="${idx + 1}"
+            class="flex flex-col justify-between rounded-[12px] border border-[#e5e7eb] bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.04)] sm:p-6"
+          >
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-bold uppercase tracking-[0.04em] ${subject.accent.tagText}">
+                    ${escapeHtml(subject.categoryLabel)} &bull; ${escapeHtml(subject.statusLabel)}
+                  </div>
+                  <h2 class="mt-1 text-xl font-bold tracking-tight text-[#0f172a] sm:text-2xl">
+                    ${escapeHtml(subject.subjectTitle)}
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  data-open-details="${escapeHtml(subject.id)}"
+                  class="shrink-0 cursor-pointer rounded-[8px] bg-[#0f172a] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-slate-400"
+                >
+                  Full Details &rarr;
+                </button>
+              </div>
+
+              <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div class="rounded-[10px] border border-slate-200 bg-[#f8fafc] p-3.5">
+                  <div class="text-xs font-medium text-slate-500">${escapeHtml(subject.previous.label)}</div>
+                  <div class="mt-1 text-sm font-bold text-[#0f172a] sm:text-[15px]">${escapeHtml(subject.previous.metric)}</div>
+                  <div class="mt-0.5 text-xs text-slate-600">${escapeHtml(subject.previous.sub)}</div>
+                </div>
+
+                <div class="rounded-[10px] border p-3.5 ${subject.accent.newBox}">
+                  <div class="text-xs font-semibold ${subject.accent.newTitle}">${escapeHtml(subject.current.label)}</div>
+                  <div class="mt-1 text-sm font-bold sm:text-[15px] ${subject.accent.newMetric}">${escapeHtml(subject.current.metric)}</div>
+                  <div class="mt-0.5 text-xs ${subject.accent.newSub}">${escapeHtml(subject.current.sub)}</div>
+                </div>
+              </div>
+
+              <div class="mt-5">
+                <h3 class="text-[11px] font-bold uppercase tracking-[0.05em] text-slate-500">
+                  ${escapeHtml(subject.shiftsHeading)}
+                </h3>
+                <ul class="mt-2.5 space-y-2">
+                  ${shiftsHtml}
+                </ul>
+              </div>
+            </div>
+          </article>
+        `;
+      });
+
+      const gridSlots = [
+        ...subjectCardsHtml,
+        renderOptionBuilderIndex7Card(),
+      ];
+
+      gridEl.innerHTML = gridSlots.join('');
+
+      gridEl.querySelectorAll('[data-open-details]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openDetailsModal(btn.getAttribute('data-open-details'));
+        });
+      });
+
+      wireIndex7CardEvents();
+    }
+
+    /**
+     * Populates and opens the modal showing full subject handbook details
+     * plus the Irish exemption toggle and Top 3 + Reserve option selector.
+     * @param {string} subjectId
+     */
+    function openDetailsModal(subjectId) {
+      const subject = getSubjectById(subjectId);
+      if (!subject) return;
+
+      reconcileOptionAllocations();
+
+      const modal = document.getElementById('detail-modal');
+      const tagRow = document.getElementById('modal-tag-row');
+      const titleEl = document.getElementById('modal-subject-title');
+      const bodyEl = document.getElementById('modal-body');
+
+      tagRow.className = `mb-1 flex flex-wrap items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.04em] ${subject.accent.tagText}`;
+      tagRow.innerHTML = `
+        <span>${escapeHtml(subject.categoryLabel)}</span>
+        <span aria-hidden="true">&bull;</span>
+        <span>${escapeHtml(subject.statusLabel)}</span>
+      `;
+      titleEl.textContent = subject.subjectTitle;
+
+      const reserveLimit = getReserveLimit();
+      const totalAllowed = 3 + reserveLimit;
+      const choiceIndex = studentOptionState.choices.indexOf(subject.id);
+      const reserveIndex = studentOptionState.reserves.indexOf(subject.id);
+
+      const currentAllocationBadge =
+        choiceIndex !== -1
+          ? `<span class="inline-flex items-center rounded-full border border-slate-900 bg-slate-900 px-2.5 py-0.5 text-[11px] font-semibold text-white">Choice #${choiceIndex + 1}</span>`
+          : reserveIndex !== -1
+          ? `<span class="inline-flex items-center rounded-full border ${subject.accent.badgeStyle} px-2.5 py-0.5 text-[11px] font-semibold">Reserve #${reserveIndex + 1}</span>`
+          : `<span class="inline-flex items-center rounded-full border border-slate-200 bg-white px-2.5 py-0.5 text-[11px] font-medium text-slate-600">Unallocated</span>`;
+
+      const choiceSlotButtonsHtml = [0, 1, 2]
+        .map((idx) => {
+          const isCurrent = choiceIndex === idx;
+          const occupant = studentOptionState.choices[idx];
+          const occupantTitle = occupant && occupant !== subject.id ? getSubjectById(occupant)?.subjectTitle : '';
+          return `
+            <button
+              type="button"
+              data-modal-assign-type="choice"
+              data-modal-assign-index="${idx}"
+              class="cursor-pointer rounded-[8px] border px-3 py-2 text-left text-xs transition focus:outline-none focus:ring-2 focus:ring-slate-900 ${
+                isCurrent
+                  ? 'border-slate-900 bg-slate-900 font-semibold text-white'
+                  : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+              }"
+            >
+              <div class="font-semibold">Choice ${idx + 1}</div>
+              <div class="mt-0.5 truncate text-[11px] ${isCurrent ? 'text-slate-200' : 'text-slate-500'}">
+                ${isCurrent ? 'Selected here' : occupantTitle ? `Replaces ${escapeHtml(occupantTitle)}` : `Set as Choice ${idx + 1}`}
+              </div>
+            </button>
+          `;
+        })
+        .join('');
+
+      const reserveSlotButtonsHtml = Array.from({ length: reserveLimit }, (_, idx) => {
+        const isCurrent = reserveIndex === idx;
+        const occupant = studentOptionState.reserves[idx];
+        const occupantTitle = occupant && occupant !== subject.id ? getSubjectById(occupant)?.subjectTitle : '';
+        return `
+          <button
+            type="button"
+            data-modal-assign-type="reserve"
+            data-modal-assign-index="${idx}"
+            class="cursor-pointer rounded-[8px] border px-3 py-2 text-left text-xs transition focus:outline-none focus:ring-2 focus:ring-slate-900 ${
+              isCurrent
+                ? `${subject.accent.badgeStyle} font-semibold ring-1 ring-inset ring-current/20`
+                : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+            }"
+          >
+            <div class="font-semibold">Reserve ${idx + 1}</div>
+            <div class="mt-0.5 truncate text-[11px] opacity-80">
+              ${isCurrent ? 'Selected here' : occupantTitle ? `Replaces ${escapeHtml(occupantTitle)}` : `Set as Reserve ${idx + 1}`}
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const summaryChoicesHtml = studentOptionState.choices
+        .map((id, idx) => {
+          const item = getSubjectById(id);
+          return `
+            <span class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium text-[#0f172a]">
+              <span class="font-bold text-slate-500">C${idx + 1}:</span>
+              <span>${escapeHtml(item ? item.subjectTitle : id)}</span>
+            </span>
+          `;
+        })
+        .join('');
+
+      const summaryReservesHtml = studentOptionState.reserves
+        .map((id, idx) => {
+          const item = getSubjectById(id);
+          return `
+            <span class="inline-flex items-center gap-1.5 rounded-md border ${subject.accent.badgeStyle} px-2.5 py-1 text-xs font-medium">
+              <span class="font-bold">R${idx + 1}:</span>
+              <span>${escapeHtml(item ? item.subjectTitle : id)}</span>
+            </span>
+          `;
+        })
+        .join('');
+
+      const optionSelectorHtml = `
+        <div class="rounded-[10px] border border-[#e5e7eb] bg-[#f8fafc] p-4">
+          <div class="flex flex-col justify-between gap-3 border-b border-slate-200/80 pb-3.5 sm:flex-row sm:items-center">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">
+                  Student Option Allocation (${studentOptionState.irishExempt ? '3 Choices + 2 Reserves' : '3 Choices + 1 Reserve'})
+                </h3>
+                ${currentAllocationBadge}
+              </div>
+              <p class="mt-1 text-xs text-slate-600">
+                ${
+                  studentOptionState.irishExempt
+                    ? 'Irish exemption active: students select 3 subject choices + 2 reserves (5 slots total).'
+                    : 'Standard rule active: students select 3 subject choices + 1 reserve (4 slots total).'
+                }
+              </p>
+            </div>
+
+            <button
+              id="modal-irish-exempt-toggle"
+              type="button"
+              role="switch"
+              aria-checked="${studentOptionState.irishExempt ? 'true' : 'false'}"
+              class="inline-flex shrink-0 cursor-pointer items-center gap-2.5 rounded-[8px] border px-3 py-2 text-xs font-semibold transition focus:outline-none focus:ring-2 focus:ring-slate-900 ${
+                studentOptionState.irishExempt
+                  ? 'border-slate-900 bg-slate-900 text-white'
+                  : 'border-slate-300 bg-white text-[#0f172a] hover:bg-slate-100'
+              }"
+            >
+              <span>Exempt from Irish</span>
+              <span class="inline-flex h-4 w-7 items-center rounded-full p-0.5 transition ${
+                studentOptionState.irishExempt ? 'justify-end bg-emerald-400' : 'justify-start bg-slate-300'
+              }">
+                <span class="h-3 w-3 rounded-full bg-white shadow-sm"></span>
+              </span>
+            </button>
+          </div>
+
+          <div class="mt-3.5 space-y-3">
+            <div>
+              <div class="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                Assign &ldquo;${escapeHtml(subject.subjectTitle)}&rdquo; to Top 3 Choices
+              </div>
+              <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                ${choiceSlotButtonsHtml}
+              </div>
+            </div>
+
+            <div>
+              <div class="mb-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                Assign &ldquo;${escapeHtml(subject.subjectTitle)}&rdquo; to Reserve${reserveLimit > 1 ? 's' : ''} (${reserveLimit} allowed)
+              </div>
+              <div class="grid grid-cols-1 gap-2 ${reserveLimit > 1 ? 'sm:grid-cols-2' : 'sm:grid-cols-1'}">
+                ${reserveSlotButtonsHtml}
+              </div>
+            </div>
+
+            ${
+              choiceIndex !== -1 || reserveIndex !== -1
+                ? `
+                  <div class="pt-1">
+                    <button
+                      type="button"
+                      data-modal-assign-type="none"
+                      class="cursor-pointer text-xs font-semibold text-slate-600 underline hover:text-[#0f172a]"
+                    >
+                      Remove ${escapeHtml(subject.subjectTitle)} from current selection
+                    </button>
+                  </div>
+                `
+                : ''
+            }
+
+            <div class="border-t border-slate-200/80 pt-3">
+              <div class="mb-1.5 flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span>Current Allocation Summary</span>
+                <span>${studentOptionState.choices.length + studentOptionState.reserves.length} / ${totalAllowed} slots assigned</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${summaryChoicesHtml || '<span class="text-xs text-slate-500">No choices selected yet</span>'}
+                ${summaryReservesHtml || '<span class="text-xs text-slate-500">No reserves selected yet</span>'}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const assessmentHtml = subject.details.assessment
+        .map(
+          (row) => `
+            <div class="flex flex-col justify-between gap-1 rounded-[8px] border border-slate-200/80 bg-[#f8fafc] px-3.5 py-2.5 sm:flex-row sm:items-center">
+              <div>
+                <div class="text-xs font-semibold text-[#0f172a] sm:text-sm">${escapeHtml(row.component)}</div>
+                <div class="text-xs text-slate-600">${escapeHtml(row.detail)}</div>
+              </div>
+              <span class="shrink-0 self-start rounded-md border px-2.5 py-1 text-xs font-bold sm:self-center ${subject.accent.badgeStyle}">
+                ${escapeHtml(row.weight)}
+              </span>
+            </div>
+          `
+        )
+        .join('');
+
+      const strandsHtml = subject.details.strands
+        .map(
+          (strand) => `
+            <div class="rounded-[8px] border border-slate-200/80 bg-white p-3.5">
+              <div class="text-xs font-bold text-[#0f172a] sm:text-sm">${escapeHtml(strand.title)}</div>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-[13px]">${escapeHtml(strand.body)}</p>
+            </div>
+          `
+        )
+        .join('');
+
+      const suitabilityHtml = subject.details.suitability
+        .map(
+          (item) => `
+            <li class="flex items-start gap-2 text-xs leading-relaxed text-slate-700">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-800" aria-hidden="true"></span>
+              <span>${escapeHtml(item)}</span>
+            </li>
+          `
+        )
+        .join('');
+
+      const careersHtml = subject.details.careers
+        .map(
+          (item) => `
+            <li class="flex items-start gap-2 text-xs leading-relaxed text-slate-700">
+              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-slate-800" aria-hidden="true"></span>
+              <span>${escapeHtml(item)}</span>
+            </li>
+          `
+        )
+        .join('');
+
+      bodyEl.innerHTML = `
+        ${optionSelectorHtml}
+
+        <div>
+          <h3 class="mb-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">Subject Overview</h3>
+          <p class="leading-relaxed text-slate-700">${escapeHtml(subject.details.overview)}</p>
+        </div>
+
+        <div>
+          <h3 class="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">Assessment Breakdown</h3>
+          <div class="space-y-2">${assessmentHtml}</div>
+        </div>
+
+        <div>
+          <h3 class="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">Course Strands &amp; Content</h3>
+          <div class="space-y-2">${strandsHtml}</div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div class="rounded-[10px] border border-[#e5e7eb] bg-[#f8fafc] p-3.5">
+            <h3 class="mb-2 text-xs font-bold uppercase tracking-wider text-slate-600">Who Might Enjoy It?</h3>
+            <ul class="space-y-1.5">${suitabilityHtml}</ul>
+          </div>
+
+          <div class="rounded-[10px] border border-[#e5e7eb] bg-[#f8fafc] p-3.5">
+            <h3 class="mb-2 text-xs font-bold uppercase tracking-wider text-slate-600">Career &amp; Further Study Options</h3>
+            <ul class="space-y-1.5">${careersHtml}</ul>
+          </div>
+        </div>
+      `;
+
+      const exemptToggle = document.getElementById('modal-irish-exempt-toggle');
+      if (exemptToggle) {
+        exemptToggle.addEventListener('click', () => {
+          studentOptionState.irishExempt = !studentOptionState.irishExempt;
+          reconcileOptionAllocations();
+          renderSubjectCards();
+          openDetailsModal(subject.id);
+        });
+      }
+
+      bodyEl.querySelectorAll('[data-modal-assign-type]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const slotType = btn.getAttribute('data-modal-assign-type');
+          const slotIndex = Number(btn.getAttribute('data-modal-assign-index') || '0');
+          assignSubjectSlot(subject.id, slotType, slotIndex);
+          renderSubjectCards();
+          openDetailsModal(subject.id);
+        });
+      });
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('close-modal-btn').focus();
+    }
+
+    /**
+     * Closes the details modal and restores page scrolling.
+     */
+    function closeDetailsModal() {
+      const modal = document.getElementById('detail-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    /**
+     * Wires backdrop, close button, and Escape key handlers for the modal.
+     */
+    function wireGlobalModalEvents() {
+      const modal = document.getElementById('detail-modal');
+      const closeBtn = document.getElementById('close-modal-btn');
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', closeDetailsModal);
+      }
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            closeDetailsModal();
+          }
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+          closeDetailsModal();
+        }
+      });
+    }
+
+    /**
+     * Initializes the dashboard once the DOM is ready.
+     */
+    function init() {
+      try {
+        reconcileOptionAllocations();
+        renderSubjectCards();
+        wireGlobalModalEvents();
+      } catch (err) {
+        console.error('Error initializing Leaving Certificate dashboard:', err);
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+</html>
